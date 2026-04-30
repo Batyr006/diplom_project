@@ -1,0 +1,155 @@
+import '../../models/auth_session.dart';
+import '../api/backend_api_service.dart';
+import 'auth_flow_exception.dart';
+import 'auth_session_store.dart';
+
+class AuthService {
+  AuthService();
+
+  final BackendApiService _api = const BackendApiService();
+  final AuthSessionStore _store = AuthSessionStore.instance;
+
+  AuthSession? get currentSession => _store.currentSession;
+  AppUser? get currentUser => _store.currentUser;
+
+  Future<AuthSession?> restoreSession() async {
+    await _store.load();
+    final session = _store.currentSession;
+    if (session == null) {
+      return null;
+    }
+
+    try {
+      final user = await getCurrentUser();
+      final refreshed = session.copyWith(user: user);
+      await _store.save(refreshed);
+      return refreshed;
+    } catch (_) {
+      if ((session.refreshToken).trim().isEmpty) {
+        await _store.clear();
+        return null;
+      }
+
+      try {
+        final refreshed = await refreshSession(refreshToken: session.refreshToken);
+        return refreshed;
+      } catch (_) {
+        await _store.clear();
+        return null;
+      }
+    }
+  }
+
+
+  Future<AuthSession?> signUp({
+    required String email,
+    required String password,
+    String? fullName,
+    String? languageCode,
+  }) async {
+    final decoded = await _api.postJson('/auth/register', {
+      'email': email.trim(),
+      'password': password,
+      'full_name': fullName?.trim(),
+      'language_code': languageCode?.trim(),
+    }, includeAuth: false);
+
+    final requiresEmailConfirmation =
+        decoded['requires_email_confirmation'] as bool? ?? false;
+        
+    // Если требуется подтверждение или токены отсутствуют (что нормально для первого шага)
+    if (requiresEmailConfirmation || (decoded['access_token'] == null)) {
+      await _store.clear();
+      return null;
+    }
+
+    return _persistSessionResponse(decoded);
+  }
+
+
+  Future<AppUser> getCurrentUser() async {
+    final decoded = await _api.getJson('/auth/me');
+    return AppUser.fromJson(decoded);
+  }
+
+  Future<void> signOut() async {
+    try {
+      if (_store.isAuthenticated) {
+        await _api.postJson('/auth/logout', const {}, allowEmptyResponse: true);
+      }
+    } catch (_) {
+      // Always clear local session even if backend sign out fails.
+    } finally {
+      await _store.clear();
+    }
+  }
+
+  Future<void> resendConfirmationEmail({required String email}) async {
+    await _api.postJson('/auth/resend-confirmation', {
+      'email': email.trim(),
+    }, includeAuth: false);
+  }
+
+  Future<void> sendPasswordResetEmail({required String email}) async {
+    await _api.postJson('/auth/forgot-password', {
+      'email': email.trim(),
+    }, includeAuth: false);
+  }
+
+  Future<void> updatePassword({required String password}) async {
+    if (!_store.isAuthenticated) {
+      throw const AuthFlowException(
+        'No active session. Sign in before updating the password.',
+      );
+    }
+
+    await _api.postJson('/auth/update-password', {
+      'password': password,
+    });
+  }
+
+  Future<AuthSession?> _persistSessionResponse(Map<String, dynamic> decoded) async {
+    final accessToken = (decoded['access_token'] as String?)?.trim() ?? '';
+    final refreshToken = (decoded['refresh_token'] as String?)?.trim() ?? '';
+
+    if (accessToken.isEmpty || refreshToken.isEmpty) {
+      return null;
+    }
+
+    final session = AuthSession.fromJson(decoded);
+    if (!session.user.emailConfirmed) {
+      return null;
+    }
+
+    await _store.save(session);
+    return session;
+  }
+
+  Future<AuthSession> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final decoded = await _api.postJson('/auth/login', {
+      'email': email.trim(),
+      'password': password,
+    }, includeAuth: false);
+
+    final session = await _persistSessionResponse(decoded);
+    if (session == null) {
+      throw const AuthFlowException('Please confirm your email before signing in.');
+    }
+    return session;
+  }
+
+  Future<AuthSession> refreshSession({required String refreshToken}) async {
+    final decoded = await _api.postJson('/auth/refresh', {
+      'refresh_token': refreshToken.trim(),
+    }, includeAuth: false);
+
+    final session = await _persistSessionResponse(decoded);
+    if (session == null) {
+      throw const AuthFlowException('Session expired or invalid.');
+    }
+    return session;
+  }
+}
