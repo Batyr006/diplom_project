@@ -9,6 +9,8 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 class PushNotificationService:
+    _max_tokens_per_batch = 500
+
     def __init__(self):
         self._initialized = False
         self._initialize_firebase()
@@ -36,28 +38,38 @@ class PushNotificationService:
         if not self.enabled or not tokens:
             return 0
 
-        message = messaging.MulticastMessage(
-            notification=messaging.Notification(
-                title=title,
-                body=body,
-            ),
-            data=data or {},
-            tokens=tokens,
-        )
+        unique_tokens = list(dict.fromkeys(token for token in tokens if token))
+        total_success = 0
 
-        try:
-            response = messaging.send_each_for_multicast(message)
-            if response.failure_count > 0:
-                responses = response.responses
-                failed_tokens = []
-                for idx, resp in enumerate(responses):
-                    if not resp.success:
-                        failed_tokens.append(tokens[idx])
-                logger.warning(f"Failed to send to {response.failure_count} devices. Failed tokens: {failed_tokens}")
-            return response.success_count
-        except Exception as e:
-            logger.error("Error sending multicast message: %s", e)
-            return 0
+        for start in range(0, len(unique_tokens), self._max_tokens_per_batch):
+            batch = unique_tokens[start:start + self._max_tokens_per_batch]
+            message = messaging.MulticastMessage(
+                notification=messaging.Notification(
+                    title=title,
+                    body=body,
+                ),
+                data=self._stringify_data(data or {}),
+                tokens=batch,
+            )
+
+            try:
+                response = messaging.send_each_for_multicast(message)
+                total_success += response.success_count
+                if response.failure_count > 0:
+                    failed_tokens = [
+                        batch[idx]
+                        for idx, resp in enumerate(response.responses)
+                        if not resp.success
+                    ]
+                    logger.warning(
+                        "Failed to send to %s devices. Failed tokens: %s",
+                        response.failure_count,
+                        failed_tokens,
+                    )
+            except Exception as e:
+                logger.error("Error sending multicast message: %s", e)
+
+        return total_success
 
     def send_to_user(self, user_id: str, title: str, body: str, data: Optional[dict] = None) -> int:
         """Helper function if we want to query tokens and send directly from this service."""
@@ -72,5 +84,8 @@ class PushNotificationService:
         if tokens:
             return self.send_multicast(tokens, title, body, data)
         return 0
+
+    def _stringify_data(self, data: dict) -> dict[str, str]:
+        return {str(key): str(value) for key, value in data.items() if value is not None}
 
 push_service = PushNotificationService()

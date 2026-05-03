@@ -417,7 +417,7 @@ class _TopicTile extends StatelessWidget {
         vertical: adaptive.compactCardPadding,
       ),
       radius: adaptive.largeRadius,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       child: Row(
         children: [
           Container(
@@ -425,11 +425,13 @@ class _TopicTile extends StatelessWidget {
             height: adaptive.isCompact ? 26 : 28,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isCompleted ? const Color(0xFF06C167) : Colors.white,
+              color: isCompleted
+                  ? const Color(0xFF06C167)
+                  : Theme.of(context).colorScheme.surfaceContainerHighest,
               border: Border.all(
                 color: isCompleted
                     ? const Color(0xFF06C167)
-                    : const Color(0xFFE4E7EC),
+                    : Theme.of(context).colorScheme.outline,
                 width: 2,
               ),
             ),
@@ -450,7 +452,9 @@ class _TopicTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: isCompleted ? const Color(0xFF667085) : const Color(0xFF101828),
+                color: isCompleted
+                    ? Theme.of(context).colorScheme.onSurfaceVariant
+                    : Theme.of(context).colorScheme.onSurface,
                 decoration: isCompleted
                     ? TextDecoration.lineThrough
                     : TextDecoration.none,

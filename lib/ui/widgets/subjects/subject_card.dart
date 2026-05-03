@@ -33,6 +33,7 @@ class SubjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final t = context.watch<SettingsController>().strings;
     final language = context.read<SettingsController>().language;
 
@@ -61,18 +62,18 @@ class SubjectCard extends StatelessWidget {
                       subject.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF101828),
+                        color: colorScheme.onSurface,
                         letterSpacing: -0.2,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '$totalTopics ${language.pick(russian: 'тем', kazakh: 'тақырып', english: 'topics')}',
-                      style: const TextStyle(
-                        color: Color(0xFF667085),
+                      style: TextStyle(
+                        color: colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                       ),
@@ -121,8 +122,8 @@ class SubjectCard extends StatelessWidget {
                   kazakh: 'Прогресс',
                   english: 'Progress',
                 ),
-                style: const TextStyle(
-                  color: Color(0xFF475467),
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                 ),
@@ -130,10 +131,10 @@ class SubjectCard extends StatelessWidget {
               const Spacer(),
               Text(
                 '$_progressPercent%',
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w900,
                   fontSize: 15,
-                  color: Color(0xFF101828),
+                  color: colorScheme.onSurface,
                 ),
               ),
             ],
@@ -143,7 +144,7 @@ class SubjectCard extends StatelessWidget {
             value: _progressPercent / 100,
             color: accentColor,
             height: 8,
-            backgroundColor: const Color(0xFFF2F4F7),
+            backgroundColor: colorScheme.surfaceContainerHighest,
           ),
         ],
       ),

@@ -73,7 +73,7 @@ class _TopicExplainScreenState extends State<TopicExplainScreen> {
     return ChangeNotifierProvider<TopicExplainController>.value(
       value: _controller,
       child: Scaffold(
-        backgroundColor: const Color(0xFFFBFBFE),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: LayoutBuilder(
           builder: (context, constraints) {
             final adaptive = AppResponsiveLayout.of(
@@ -257,7 +257,7 @@ class _ExplainBody extends StatelessWidget {
           (explanation ?? emptyText).trim(),
           style: textTheme.bodyLarge?.copyWith(
             height: 1.65,
-            color: const Color(0xFF344054),
+            color: colorScheme.onSurface.withValues(alpha: 0.82),
           ),
         ),
       ],

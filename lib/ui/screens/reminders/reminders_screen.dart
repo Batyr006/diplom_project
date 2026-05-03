@@ -576,6 +576,7 @@ class _ReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     final accentColor = _subjectAccent();
     final progress = (reminder.lastQuizPercent ?? 0) / 100.0;
 
@@ -611,17 +612,17 @@ class _ReminderCard extends StatelessWidget {
                         reminder.topicTitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w900,
                           fontSize: 17,
-                          color: Color(0xFF101828),
+                          color: colorScheme.onSurface,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         reminder.subjectTitle,
-                        style: const TextStyle(
-                          color: Color(0xFF667085),
+                        style: TextStyle(
+                          color: colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                         ),
@@ -652,9 +653,9 @@ class _ReminderCard extends StatelessWidget {
                 ],
                 IconButton(
                   onPressed: onEdit,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.edit_outlined,
-                    color: Color(0xFF667085),
+                    color: colorScheme.onSurfaceVariant,
                     size: 22,
                   ),
                   visualDensity: VisualDensity.compact,
@@ -664,31 +665,31 @@ class _ReminderCard extends StatelessWidget {
             const SizedBox(height: 14),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.calendar_today_outlined,
                   size: 16,
-                  color: Color(0xFF667085),
+                  color: colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   _formatDateOnly(context, reminder.dueDate),
-                  style: const TextStyle(
-                    color: Color(0xFF475467),
+                  style: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Icon(
+                Icon(
                   Icons.access_time_rounded,
                   size: 16,
-                  color: Color(0xFF667085),
+                  color: colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   _formatTimeOnly(context, reminder.dueDate),
-                  style: const TextStyle(
-                    color: Color(0xFF475467),
+                  style: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
@@ -703,16 +704,16 @@ class _ReminderCard extends StatelessWidget {
                     value: progress,
                     color: progressColor,
                     height: 8,
-                    backgroundColor: const Color(0xFFF2F4F7),
+                    backgroundColor: colorScheme.surfaceContainerHighest,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   '${(progress * 100).round()}%',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
-                    color: Color(0xFF667085),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -833,18 +834,25 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
     final timeStr =
         '${_selectedTime.hour.toString().padLeft(2, '0')}:${_selectedTime.minute.toString().padLeft(2, '0')}';
 
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.92,
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Column(
         children: [
           // ── Gradient header ──
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              MediaQuery.of(context).padding.top + 18,
+              20,
+              24,
+            ),
             decoration: const BoxDecoration(
               gradient: AppTheme.brandGradient,
               borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -923,7 +931,7 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w800,
                                     fontSize: 16,
-                                  ),
+                                  ).copyWith(color: colorScheme.onSurface),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -931,9 +939,9 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                   reminder.subjectTitle.isEmpty
                                       ? '—'
                                       : reminder.subjectTitle,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
-                                    color: Color(0xFF667085),
+                                    color: colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                               ],
@@ -951,10 +959,10 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                 kazakh: 'Соңғы нәтиже',
                                 english: 'Last result',
                               ),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
-                                color: Color(0xFF475467),
+                                color: colorScheme.onSurfaceVariant,
                               ),
                             ),
                             const Spacer(),
@@ -973,7 +981,7 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                           value: percent / 100,
                           color: progressColor,
                           height: 6,
-                          backgroundColor: const Color(0xFFF2F4F7),
+                          backgroundColor: colorScheme.surfaceContainerHighest,
                         ),
                       ],
                     ],
@@ -991,9 +999,10 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                           kazakh: 'Күні мен уақыты',
                           english: 'Date and time',
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 17,
+                          color: colorScheme.onSurface,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -1003,9 +1012,9 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                           kazakh: 'Күні',
                           english: 'Date',
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF667085),
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1024,9 +1033,9 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                           kazakh: 'Уақыт',
                           english: 'Time',
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF667085),
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1056,9 +1065,10 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                 kazakh: 'Қайталау',
                                 english: 'Repeat',
                               ),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 17,
+                                color: colorScheme.onSurface,
                               ),
                             ),
                           ),
@@ -1085,9 +1095,9 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                             kazakh: 'Апта күндері',
                             english: 'Days of week',
                           ),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF667085),
+                            color: colorScheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -1115,7 +1125,7 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                   decoration: BoxDecoration(
                                     color: selected
                                         ? AppTheme.primary
-                                        : const Color(0xFFF2F4F7),
+                                        : colorScheme.surfaceContainerHighest,
                                     shape: BoxShape.circle,
                                   ),
                                   child: Center(
@@ -1124,7 +1134,7 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                       style: TextStyle(
                                         color: selected
                                             ? Colors.white
-                                            : const Color(0xFF475467),
+                                            : colorScheme.onSurfaceVariant,
                                         fontWeight: FontWeight.w700,
                                         fontSize: 13,
                                       ),
@@ -1168,9 +1178,10 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                   kazakh: 'Автоматты еске салу',
                                   english: 'Automatic reminder',
                                 ),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 15,
+                                  color: colorScheme.onSurface,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -1183,9 +1194,9 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                                   english:
                                       'This reminder was created by AI based on your performance. Review recommended.',
                                 ),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 13,
-                                  color: Color(0xFF475467),
+                                  color: colorScheme.onSurfaceVariant,
                                   height: 1.4,
                                 ),
                               ),
@@ -1309,13 +1320,15 @@ class _EditorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE9ECF6)),
+        border: Border.all(color: colorScheme.outlineVariant),
         boxShadow: const [
           BoxShadow(
             color: Color(0x080E1A33),
@@ -1341,24 +1354,30 @@ class _StyledField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F7FC),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE7EAF4)),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
       ),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: const Color(0xFF667085)),
+          Icon(icon, size: 20, color: colorScheme.onSurfaceVariant),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+              style: TextStyle(
+                color: colorScheme.onSurface,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
             ),
           ),
-          Icon(trailing, size: 20, color: const Color(0xFF667085)),
+          Icon(trailing, size: 20, color: colorScheme.onSurfaceVariant),
         ],
       ),
     );

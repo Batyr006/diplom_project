@@ -230,7 +230,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     final language = context.watch<SettingsController>().language;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7FC),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : LayoutBuilder(
@@ -435,12 +435,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                                             ? null
                                             : () => context.pop(false),
                                         style: FilledButton.styleFrom(
-                                          backgroundColor: const Color(
-                                            0xFFF1F2F6,
-                                          ),
-                                          foregroundColor: const Color(
-                                            0xFF475467,
-                                          ),
+                                          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                          foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
                                           shadowColor: Colors.transparent,
                                         ),
                                         child: Text(
@@ -718,9 +714,9 @@ class _EditorSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFE7EAF4)),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -729,7 +725,6 @@ class _EditorSection extends StatelessWidget {
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w900,
-              color: const Color(0xFF101828),
             ),
           ),
           const SizedBox(height: 16),

@@ -85,7 +85,9 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
                 file.fileName,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Color(0xFF667085)),
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
               const SizedBox(height: 18),
               SizedBox(
@@ -233,7 +235,7 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
     final limit = usedImports > _maxImports ? usedImports : _maxImports;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7FC),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: RefreshIndicator(
         onRefresh: _loadFiles,
         child: CustomScrollView(
@@ -249,7 +251,7 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
             ),
             SliverToBoxAdapter(
               child: Transform.translate(
-                offset: const Offset(0, -28),
+                offset: const Offset(0, -12),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: DashboardWidthClamp(
@@ -469,7 +471,7 @@ class _LimitCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(22),
         boxShadow: AppTheme.cardShadow,
       ),
@@ -506,7 +508,9 @@ class _LimitCard extends StatelessWidget {
               kazakh: 'Осы айда пайдаланылды',
               english: 'Used this month',
             ),
-            style: const TextStyle(color: Color(0xFF667085)),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 14),
           ClipRRect(
@@ -528,8 +532,8 @@ class _LimitCard extends StatelessWidget {
                     kazakh: 'Қалды: ${(limit - used).clamp(0, limit)}',
                     english: 'Left: ${(limit - used).clamp(0, limit)}',
                   ),
-                  style: const TextStyle(
-                    color: Color(0xFF344054),
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -576,7 +580,7 @@ class _SectionHeading extends StatelessWidget {
             ),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w900,
-              color: const Color(0xFF101828),
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ),
@@ -586,7 +590,9 @@ class _SectionHeading extends StatelessWidget {
             kazakh: '$count файл',
             english: '$count files',
           ),
-          style: const TextStyle(color: Color(0xFF667085)),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );
@@ -619,9 +625,9 @@ class _SyllabusHistoryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFE7EAF4)),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
       ),
       child: Column(
         children: [
@@ -656,7 +662,7 @@ class _SyllabusHistoryCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xFF101828),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -664,7 +670,9 @@ class _SyllabusHistoryCard extends StatelessWidget {
                       subjectTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Color(0xFF667085)),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                     const SizedBox(height: 9),
                     Row(
@@ -673,8 +681,10 @@ class _SyllabusHistoryCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           _formatSize(file.sizeBytes),
-                          style: const TextStyle(
-                            color: Color(0xFF667085),
+                          style: TextStyle(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -841,13 +851,13 @@ class _MetricBlock extends StatelessWidget {
   const _MetricBlock({
     required this.value,
     required this.label,
-    this.valueColor = const Color(0xFF101828),
+    this.valueColor,
     this.icon,
   });
 
   final String value;
   final String label;
-  final Color valueColor;
+  final Color? valueColor;
   final IconData? icon;
 
   @override
@@ -858,7 +868,11 @@ class _MetricBlock extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 15, color: const Color(0xFF667085)),
+              Icon(
+                icon,
+                size: 15,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
               const SizedBox(width: 4),
             ],
             Flexible(
@@ -868,7 +882,7 @@ class _MetricBlock extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: valueColor,
+                  color: valueColor ?? Theme.of(context).colorScheme.onSurface,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -881,7 +895,10 @@ class _MetricBlock extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Color(0xFF667085), fontSize: 12),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            fontSize: 12,
+          ),
         ),
       ],
     );
@@ -895,6 +912,8 @@ class _HowItWorksPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final steps = [
       language.pick(
         russian: 'Загрузите файл с учебной программой (PDF, DOCX, TXT)',
@@ -921,9 +940,11 @@ class _HowItWorksPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F1FF),
+        color: isDark ? colorScheme.surface : const Color(0xFFF4F1FF),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE8DEFF)),
+        border: Border.all(
+          color: isDark ? colorScheme.outlineVariant : const Color(0xFFE8DEFF),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -961,9 +982,8 @@ class _HowItWorksPanel extends StatelessWidget {
                   child: Text(
                     steps[index],
                     style: const TextStyle(
-                      color: Color(0xFF475467),
                       height: 1.35,
-                    ),
+                    ).copyWith(color: colorScheme.onSurfaceVariant),
                   ),
                 ),
               ],
@@ -992,9 +1012,9 @@ class _StatePanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFE7EAF4)),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         children: [
@@ -1011,7 +1031,10 @@ class _StatePanel extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF667085), height: 1.4),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              height: 1.4,
+            ),
           ),
         ],
       ),

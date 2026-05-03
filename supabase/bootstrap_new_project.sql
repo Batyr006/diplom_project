@@ -83,6 +83,16 @@ create table if not exists public.user_devices (
   unique(user_id, fcm_token)
 );
 
+create table if not exists public.notification_logs (
+  id uuid primary key default gen_random_uuid(),
+  sender_id uuid references auth.users(id) on delete set null,
+  target_user_id text not null,
+  title text not null,
+  body text not null,
+  sent_count integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
 -- =========================================================
 -- Subjects
 -- Каждый предмет принадлежит одному авторизованному пользователю.
@@ -291,6 +301,12 @@ create index if not exists idx_user_devices_user_id
 
 create index if not exists idx_user_devices_fcm_token
   on public.user_devices(fcm_token);
+
+create index if not exists idx_notification_logs_created_at
+  on public.notification_logs(created_at desc);
+
+create index if not exists idx_notification_logs_sender_id
+  on public.notification_logs(sender_id);
 
 create index if not exists idx_syllabus_files_user_id
   on public.syllabus_files(user_id);
@@ -511,6 +527,7 @@ alter table public.profile_details enable row level security;
 alter table public.user_settings enable row level security;
 alter table public.reminder_preferences enable row level security;
 alter table public.user_devices enable row level security;
+alter table public.notification_logs enable row level security;
 alter table public.subjects enable row level security;
 alter table public.topics enable row level security;
 alter table public.topic_progress enable row level security;

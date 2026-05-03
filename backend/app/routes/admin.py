@@ -423,7 +423,7 @@ def broadcast_push(
     client = supabase_service._get_client()
     try:
         devices = client.table("user_devices").select("fcm_token").eq("is_active", True).execute()
-        tokens = [row["fcm_token"] for row in (devices.data or []) if row.get("fcm_token")]
+        tokens = list(dict.fromkeys(row["fcm_token"] for row in (devices.data or []) if row.get("fcm_token")))
 
         if not tokens:
             return {"status": "ok", "sent": 0, "message": "No active devices found"}
@@ -536,6 +536,28 @@ def get_email_status(user: CurrentUser = Depends(require_admin)) -> dict[str, An
 @router.get("/push/status")
 def get_push_status(user: CurrentUser = Depends(require_admin)) -> dict[str, Any]:
     """Check Firebase push configuration status."""
+    from app.core.config import settings
+
+    total_devices = 0
+    active_devices = 0
+    if supabase_service.enabled:
+        try:
+            client = supabase_service._get_client()
+            total_resp = client.table("user_devices").select("id", count="exact").execute()
+            active_resp = (
+                client.table("user_devices")
+                .select("id", count="exact")
+                .eq("is_active", True)
+                .execute()
+            )
+            total_devices = total_resp.count or 0
+            active_devices = active_resp.count or 0
+        except Exception as exc:
+            logger.warning("Failed to read device counts: %s", exc)
+
     return {
         "push_enabled": push_service.enabled,
+        "firebase_credentials_configured": bool(settings.firebase_credentials_path),
+        "total_devices": total_devices,
+        "active_devices": active_devices,
     }

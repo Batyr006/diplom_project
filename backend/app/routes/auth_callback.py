@@ -78,21 +78,61 @@ def auth_callback() -> str:
       }
       strong { color: var(--text); }
     </style>
+    <script>
+      window.onload = function() {
+        var hash = window.location.hash.substring(1);
+        if (!hash) return;
+        
+        var params = new URLSearchParams(hash);
+        var type = params.get('type');
+        
+        var title = document.getElementById('main-title');
+        var desc = document.getElementById('main-desc');
+        var actionBtn = document.getElementById('action-btn');
+
+        if (type === 'recovery') {
+          title.innerText = 'Сброс пароля';
+          desc.innerHTML = 'Мы перенаправляем вас в приложение для смены пароля.';
+          actionBtn.href = 'myapp://reset-password#' + hash;
+          actionBtn.innerText = 'Сменить пароль в приложении';
+          window.location.href = 'myapp://reset-password#' + hash;
+        } else {
+          actionBtn.href = 'myapp://auth-callback#' + hash;
+          window.location.href = 'myapp://auth-callback#' + hash;
+        }
+      };
+    </script>
+    <style>
+      .btn {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 14px 28px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: white;
+        text-decoration: none;
+        border-radius: 14px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        transition: transform 0.2s;
+      }
+      .btn:hover { transform: translateY(-2px); }
+    </style>
   </head>
   <body>
     <main class="card">
       <div class="badge">AI</div>
-      <h1>Подтверждение прошло</h1>
-      <p>
+      <h1 id="main-title">Подтверждение прошло</h1>
+      <p id="main-desc">
         Если вы открыли ссылку из письма, то подтверждение email уже обработано.
       </p>
       <p>
         Вернитесь в приложение <strong>AI Study</strong> и выполните вход ещё раз.
       </p>
+      <a id="action-btn" href="myapp://auth-callback" class="btn">Открыть приложение</a>
       <div class="hint">
         Если вы открывали ссылку для сброса пароля на Windows, текущая desktop-сборка
-        ещё не применяет recovery callback автоматически. Для обычного входа после
-        подтверждения почты этого экрана достаточно.
+        ещё не применяет recovery callback автоматически. Нажмите на кнопку выше 
+        или просто откройте приложение.
       </div>
     </main>
   </body>

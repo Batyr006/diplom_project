@@ -1050,7 +1050,7 @@ class _QuizMistakesSheetState extends State<_QuizMistakesSheet> {
                             ),
                             child: Text(
                               isLoading ? t['explaining'] : t['explainMistake'],
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 color: Theme.of(context).colorScheme.onSurface,
                               ),

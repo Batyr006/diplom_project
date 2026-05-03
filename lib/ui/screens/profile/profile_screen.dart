@@ -17,6 +17,7 @@ import '../../../routes/routes.dart';
 import '../../../services/profile/profile_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
+import 'profile_edit_screen.dart';
 
 const List<_AvatarPreset> _avatarPresets = [
   _AvatarPreset(id: 'orbit', colors: [Color(0xFF5B5FF5), Color(0xFF9747FF)]),
@@ -39,7 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   ProfileLocalData _localData = const ProfileLocalData.defaults();
   bool _loading = true;
   bool _processing = false;
-  bool _openingProfileEditor = false;
+  bool _openingEditProfile = false;
 
   @override
   void initState() {
@@ -76,17 +77,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _editProfile() async {
-    if (_openingProfileEditor) return;
-    setState(() => _openingProfileEditor = true);
+    if (_openingEditProfile) return;
+    setState(() => _openingEditProfile = true);
+
     try {
-      final updated = await context.push<bool>(Routes.profileEdit);
+      final updated = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => const ProfileEditScreen()),
+      );
       if (!mounted) return;
       if (updated == true) {
         await _loadProfile();
       }
+    } catch (error) {
+      debugPrint('Error opening profile editor: $error');
     } finally {
       if (mounted) {
-        setState(() => _openingProfileEditor = false);
+        setState(() => _openingEditProfile = false);
       }
     }
   }
@@ -127,9 +133,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _processing = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Ошибка выхода: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Ошибка выхода: $e')));
     }
   }
 
@@ -172,7 +178,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               .round();
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+      backgroundColor: Theme.of(
+        context,
+      ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
       body: Stack(
         children: [
           _loading
@@ -238,15 +246,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                           width: 30,
                                                           height: 30,
                                                           decoration: BoxDecoration(
-                                                            color: Theme.of(context).colorScheme.primaryContainer,
-                                                            shape: BoxShape.circle,
+                                                            color: Theme.of(context)
+                                                                .colorScheme
+                                                                .primaryContainer,
+                                                            shape:
+                                                                BoxShape.circle,
                                                           ),
                                                           child: const Icon(
                                                             Icons
                                                                 .camera_alt_outlined,
                                                             size: 16,
-                                                            color:
-                                                                AppTheme.primary,
+                                                            color: AppTheme
+                                                                .primary,
                                                           ),
                                                         ),
                                                       ),
@@ -286,7 +297,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                           .textTheme
                                                           .bodyLarge
                                                           ?.copyWith(
-                                                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                                            color: Theme.of(context)
+                                                                .colorScheme
+                                                                .onSurfaceVariant,
                                                             fontWeight:
                                                                 FontWeight.w500,
                                                           ),
@@ -315,8 +328,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                 ],
                                               ),
                                               child: FilledButton(
-                                                onPressed:
-                                                    _openingProfileEditor
+                                                onPressed: _openingEditProfile
                                                     ? null
                                                     : _editProfile,
                                                 style: FilledButton.styleFrom(
@@ -333,7 +345,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                         ),
                                                   ),
                                                 ),
-                                                child: _openingProfileEditor
+                                                child: _openingEditProfile
                                                     ? const SizedBox(
                                                         width: 20,
                                                         height: 20,
@@ -388,9 +400,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           Expanded(
                                             child: _StatItem(
                                               icon: Icons.menu_book_rounded,
-                                              iconBg: Theme.of(context).colorScheme.primaryContainer,
-                                              iconColor:
-                                                  Theme.of(context).colorScheme.primary,
+                                              iconBg: Theme.of(
+                                                context,
+                                              ).colorScheme.primaryContainer,
+                                              iconColor: Theme.of(
+                                                context,
+                                              ).colorScheme.primary,
                                               value: '$subjectCount',
                                               label: language.pick(
                                                 russian: 'Предметов',
@@ -403,8 +418,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                             child: _StatItem(
                                               icon: Icons.gps_fixed_rounded,
                                               iconBg: const Color(0xFFDCFCE7),
-                                              iconColor:
-                                                  const Color(0xFF16B364),
+                                              iconColor: const Color(
+                                                0xFF16B364,
+                                              ),
                                               value: '$completedTopics',
                                               label: language.pick(
                                                 russian: 'Тем пройдено',
@@ -417,8 +433,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                             child: _StatItem(
                                               icon: Icons.emoji_events_outlined,
                                               iconBg: const Color(0xFFFFF0C2),
-                                              iconColor:
-                                                  const Color(0xFFE3A008),
+                                              iconColor: const Color(
+                                                0xFFE3A008,
+                                              ),
                                               value: '$averageScore%',
                                               label: language.pick(
                                                 russian: 'Средний балл',
@@ -492,8 +509,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     Icons.chevron_right_rounded,
                                     color: Color(0xFF98A2B3),
                                   ),
-                                  onTap:
-                                      () => context.push(Routes.syllabusLibrary),
+                                  onTap: () =>
+                                      context.push(Routes.syllabusLibrary),
                                 ),
                               ),
                             ),
@@ -530,7 +547,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               ),
                             ),
-                            const SliverToBoxAdapter(child: SizedBox(height: 14)),
+                            const SliverToBoxAdapter(
+                              child: SizedBox(height: 14),
+                            ),
                           ],
                           // ── Настройки ──
                           SliverToBoxAdapter(
@@ -621,7 +640,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ),
                           ),
-                          const SliverToBoxAdapter(child: SizedBox(height: 120)),
+                          const SliverToBoxAdapter(
+                            child: SizedBox(height: 120),
+                          ),
                         ],
                       ),
                     );

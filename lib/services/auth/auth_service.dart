@@ -141,6 +141,18 @@ class AuthService {
     return session;
   }
 
+  void setSessionFromToken(String token) {
+    // Create a temporary session so we can call authenticated endpoints (like update-password)
+    final session = AuthSession(
+      accessToken: token,
+      refreshToken: '', // Not provided in recovery fragment usually
+      expiresIn: 3600,
+      tokenType: 'bearer',
+      user: const AppUser(id: 'recovery-temp', email: '', emailConfirmed: true),
+    );
+    _store.save(session);
+  }
+
   Future<AuthSession> refreshSession({required String refreshToken}) async {
     final decoded = await _api.postJson('/auth/refresh', {
       'refresh_token': refreshToken.trim(),

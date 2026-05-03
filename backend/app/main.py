@@ -1,6 +1,9 @@
 from app.routes.auth import router as auth_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
+
+from app.core.scheduler import start_scheduler, scheduler
 
 from app.core.config import settings
 from app.routes.ai import router as ai_router
@@ -17,7 +20,16 @@ from app.routes.syllabus import router as syllabus_router
 from app.routes.topics import router as topics_router
 
 
-app = FastAPI(title=settings.app_name)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup: Start background scheduler
+    start_scheduler()
+    yield
+    # Shutdown: Stop scheduler
+    if scheduler.running:
+        scheduler.shutdown()
+
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

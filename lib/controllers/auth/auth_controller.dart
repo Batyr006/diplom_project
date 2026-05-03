@@ -143,11 +143,19 @@ class AuthController extends ChangeNotifier {
     // Handle standard Supabase/Auth recovery links
     // Often these come as fragment: #access_token=...&type=recovery
     final fragment = uri.fragment;
-    final isRecovery = fragment.contains('type=recovery') ||
-        uri.queryParameters['type'] == 'recovery' ||
-        uri.path.contains('reset-password');
+    final params = Uri.splitQueryString(fragment);
+    
+    final accessToken = params['access_token'] ?? uri.queryParameters['access_token'];
+    final type = params['type'] ?? uri.queryParameters['type'];
+    
+    final isRecovery = type == 'recovery' || 
+                       fragment.contains('type=recovery') ||
+                       uri.path.contains('reset-password');
 
     if (isRecovery) {
+      if (accessToken != null && accessToken.isNotEmpty) {
+        _authService.setSessionFromToken(accessToken);
+      }
       _isPasswordRecovery = true;
       notifyListeners();
     }

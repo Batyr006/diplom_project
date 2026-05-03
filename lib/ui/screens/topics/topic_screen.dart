@@ -32,7 +32,7 @@ class TopicScreen extends StatelessWidget {
     final t = settings.strings;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFBFBFE),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final adaptive = AppResponsiveLayout.of(
@@ -98,7 +98,10 @@ class TopicScreen extends StatelessWidget {
                       child: DashboardWidthClamp(
                         child: AppSurfaceCard(
                           radius: adaptive.largeRadius,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
                           child: Row(
                             children: [
                               AppIconBadge(
@@ -119,10 +122,12 @@ class TopicScreen extends StatelessWidget {
                                         kazakh: 'Оқуға дайынсыз ба?',
                                         english: 'Ready to study?',
                                       ),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontWeight: FontWeight.w900,
                                         fontSize: 18,
-                                        color: Color(0xFF101828),
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onSurface,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -132,8 +137,10 @@ class TopicScreen extends StatelessWidget {
                                         kazakh: 'Әрекетті таңдаңыз',
                                         english: 'Choose an action',
                                       ),
-                                      style: const TextStyle(
-                                        color: Color(0xFF667085),
+                                      style: TextStyle(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onSurfaceVariant,
                                         fontSize: 13,
                                       ),
                                     ),
@@ -340,12 +347,14 @@ class _TopicActionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
       fontWeight: FontWeight.w800,
-      color: highlighted ? Colors.white : const Color(0xFF101828),
+      color: highlighted
+          ? Colors.white
+          : Theme.of(context).colorScheme.onSurface,
     );
     final subtitleStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
       color: highlighted
           ? Colors.white.withValues(alpha: 0.92)
-          : const Color(0xFF667085),
+          : Theme.of(context).colorScheme.onSurfaceVariant,
       height: 1.35,
     );
 
@@ -358,7 +367,9 @@ class _TopicActionCard extends StatelessWidget {
     );
     final chevron = Icon(
       Icons.chevron_right_rounded,
-      color: highlighted ? Colors.white : const Color(0xFF98A2B3),
+      color: highlighted
+          ? Colors.white
+          : Theme.of(context).colorScheme.onSurfaceVariant,
       size: 28,
     );
 

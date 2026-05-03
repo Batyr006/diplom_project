@@ -159,6 +159,17 @@ Invoke-WebRequest -Method POST http://127.0.0.1:8000/api/v1/reminders/dispatch-d
   -Headers @{ "X-Reminder-Dispatch-Token" = "change-this-long-random-token" }
 ```
 
+Admin push sending uses the same Firebase setup:
+
+- targeted push: `POST /api/v1/admin/push/send` (`admin` or `superadmin`)
+- broadcast push: `POST /api/v1/admin/push/broadcast` (`superadmin`)
+- push status/device counts: `GET /api/v1/admin/push/status`
+- history: `GET /api/v1/admin/push/history`
+
+The Flutter app registers FCM tokens through `POST /api/v1/profile/device-token`
+after login. Apply `supabase/migrations/20260503_add_notification_logs.sql` so
+admin push history can be stored.
+
 Syllabus notes:
 
 - Runtime storage uses only `syllabus_files`.

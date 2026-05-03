@@ -42,6 +42,9 @@
                 <data
                     android:scheme="myapp"
                     android:host="auth-callback" />
+                <data
+                    android:scheme="myapp"
+                    android:host="reset-password" />
             </intent-filter>
         </activity>
         <activity

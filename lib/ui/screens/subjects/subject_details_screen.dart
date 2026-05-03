@@ -107,7 +107,7 @@ class _SubjectDetailsScreenState extends State<SubjectDetailsScreen> {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFBFBFE),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final adaptive = AppResponsiveLayout.of(
@@ -238,10 +238,10 @@ class _SectionTitle extends StatelessWidget {
         Text(
           title,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w900,
-                color: const Color(0xFF101828),
-                fontSize: 22,
-              ),
+            fontWeight: FontWeight.w900,
+            color: Theme.of(context).colorScheme.onSurface,
+            fontSize: 22,
+          ),
         ),
         if (count != null && total != null) ...[
           const SizedBox(width: 10),
@@ -377,7 +377,9 @@ class _SubjectHeader extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
-                                color: const Color(0xFF667085),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
                                 height: 1.35,
                               ),
                         ),
@@ -420,9 +422,11 @@ class _CircleActionButton extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE5E7F0)),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
             ),
             child: Icon(icon, color: AppTheme.primary),
           ),

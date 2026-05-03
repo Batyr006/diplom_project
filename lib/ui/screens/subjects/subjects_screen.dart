@@ -128,7 +128,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
         .toSet();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFBFBFE),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -548,7 +548,7 @@ class _EmptyState extends StatelessWidget {
                         'Create your first subject, for example "Mathematics" or "History".',
                   ),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: const Color(0xFF667085),
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     height: 1.45,
                   ),
                   textAlign: TextAlign.center,

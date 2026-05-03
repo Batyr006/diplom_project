@@ -487,6 +487,21 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     );
   }
 
+  Color _surfaceColor(BuildContext context) =>
+      Theme.of(context).colorScheme.surface;
+
+  Color _borderColor(BuildContext context) =>
+      Theme.of(context).colorScheme.outlineVariant;
+
+  Color _primaryTextColor(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
+
+  Color _secondaryTextColor(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  Color _chipBackgroundColor(BuildContext context) =>
+      Theme.of(context).colorScheme.surfaceContainerHighest;
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -494,7 +509,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     final t = context.watch<SettingsController>().strings;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FB),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(
         children: [
           _buildHero(language),
@@ -650,9 +665,10 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
         child: Container(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: _surfaceColor(context),
             borderRadius: BorderRadius.circular(20),
             boxShadow: AppTheme.cardShadow,
+            border: Border.all(color: _borderColor(context)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -674,7 +690,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                       ),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xFF101828),
+                        color: _primaryTextColor(context),
                       ),
                     ),
                   ),
@@ -709,7 +725,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                     '$usedImports/$limit',
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w900,
-                      color: const Color(0xFF101828),
+                      color: _primaryTextColor(context),
                     ),
                   ),
                 ],
@@ -721,8 +737,8 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                   kazakh: 'Қалған импорт: $remaining',
                   english: 'Imports left: $remaining',
                 ),
-                style: const TextStyle(
-                  color: Color(0xFF667085),
+                style: TextStyle(
+                  color: _secondaryTextColor(context),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -744,7 +760,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Material(
-        color: Colors.white,
+        color: _surfaceColor(context),
         elevation: 10,
         shadowColor: const Color(0x16223B7A),
         borderRadius: BorderRadius.circular(28),
@@ -771,10 +787,10 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                     const SizedBox(height: 18),
                     Text(
                       t['uploadSyllabus'],
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF111827),
+                        color: _primaryTextColor(context),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -785,8 +801,8 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                         english: 'Supported formats: PDF, DOCX, TXT',
                       ),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Color(0xFF71809A),
+                      style: TextStyle(
+                        color: _secondaryTextColor(context),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -849,7 +865,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(
-                                      color: const Color(0xFF111827),
+                                      color: _primaryTextColor(context),
                                       fontWeight: FontWeight.w700,
                                     ),
                               ),
@@ -863,8 +879,8 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                                   english:
                                       'Status: ${_statusLabel(language, activeUpload.status)}',
                                 ),
-                                style: const TextStyle(
-                                  color: Color(0xFF71809A),
+                                style: TextStyle(
+                                  color: _secondaryTextColor(context),
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -893,6 +909,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                       runSpacing: 10,
                       children: [
                         _buildInfoChip(
+                          context,
                           label: language.pick(
                             russian: 'Тем: ${activeUpload.topics.length}',
                             kazakh: 'Тақырып: ${activeUpload.topics.length}',
@@ -900,6 +917,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                           ),
                         ),
                         _buildInfoChip(
+                          context,
                           label: language.pick(
                             russian: 'Выбрано: ${_selectedTitles.length}',
                             kazakh: 'Таңдалды: ${_selectedTitles.length}',
@@ -917,7 +935,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                         style: TextStyle(
                           color: activeUpload.status == 'failed'
                               ? colorScheme.error
-                              : const Color(0xFF71809A),
+                              : _secondaryTextColor(context),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -1010,17 +1028,17 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     );
   }
 
-  Widget _buildInfoChip({required String label}) {
+  Widget _buildInfoChip(BuildContext context, {required String label}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F5FB),
+        color: _chipBackgroundColor(context),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Color(0xFF5F6E86),
+        style: TextStyle(
+          color: _secondaryTextColor(context),
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -1042,7 +1060,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                 ),
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF111827),
+                  color: _primaryTextColor(context),
                 ),
               ),
             ],
@@ -1068,7 +1086,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: _surfaceColor(context),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isCurrent
@@ -1087,7 +1105,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                           style: Theme.of(context).textTheme.titleSmall
                               ?.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: const Color(0xFF111827),
+                                color: _primaryTextColor(context),
                               ),
                         ),
                         const SizedBox(height: 8),
@@ -1097,7 +1115,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                               ?.copyWith(
                                 color: isCurrent
                                     ? const Color(0xFF635BFF)
-                                    : const Color(0xFF71809A),
+                                    : _secondaryTextColor(context),
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
@@ -1108,7 +1126,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                             kazakh: 'Тақырып: ${upload.topics.length}',
                             english: 'Topics: ${upload.topics.length}',
                           ),
-                          style: const TextStyle(color: Color(0xFF71809A)),
+                          style: TextStyle(color: _secondaryTextColor(context)),
                         ),
                         const Spacer(),
                         Row(
@@ -1287,9 +1305,9 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
         Container(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: _surfaceColor(context),
             borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: const Color(0xFFE5E9F2)),
+            border: Border.all(color: _borderColor(context)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1305,7 +1323,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                       ),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
-                        color: const Color(0xFF111827),
+                        color: _primaryTextColor(context),
                       ),
                     ),
                   ),
@@ -1315,8 +1333,8 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                       kazakh: '${_selectedTitles.length} таңдалды',
                       english: '${_selectedTitles.length} selected',
                     ),
-                    style: const TextStyle(
-                      color: Color(0xFF6C7A93),
+                    style: TextStyle(
+                      color: _secondaryTextColor(context),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1330,8 +1348,8 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
                       'Импортқа әлі $_remainingSlots тақырып қосуға болады.',
                   english: 'You can still add $_remainingSlots topics.',
                 ),
-                style: const TextStyle(
-                  color: Color(0xFF71809A),
+                style: TextStyle(
+                  color: _secondaryTextColor(context),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -1368,9 +1386,9 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: _surfaceColor(context),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE5E9F2)),
+        border: Border.all(color: _borderColor(context)),
       ),
       child: Column(
         children: [
@@ -1389,7 +1407,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF111827),
+              color: _primaryTextColor(context),
             ),
           ),
           const SizedBox(height: 8),
@@ -1397,7 +1415,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
             message,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: const Color(0xFF71809A),
+              color: _secondaryTextColor(context),
               height: 1.45,
             ),
           ),
@@ -1432,7 +1450,9 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
         candidate.title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          color: isImported ? const Color(0xFF7C879A) : const Color(0xFF111827),
+          color: isImported
+              ? _secondaryTextColor(context)
+              : _primaryTextColor(context),
         ),
       ),
       subtitle: Column(
@@ -1443,7 +1463,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 candidate.note!,
-                style: const TextStyle(color: Color(0xFF71809A)),
+                style: TextStyle(color: _secondaryTextColor(context)),
               ),
             ),
           if (isImported)
