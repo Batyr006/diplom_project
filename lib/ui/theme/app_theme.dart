@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+// Глобальный класс темы. Содержит все константы: цвета, градиенты, радиусы и тени.
 class AppTheme {
+  // Основные цвета приложения (бренд-цвета)
   static const Color primary = Color(0xFF6C63FF);
   static const Color secondary = Color(0xFFB04CFF);
   static const Color tertiary = Color(0xFF00C98D);
@@ -25,6 +27,7 @@ class AppTheme {
   static const double itemGap = 16;
   static const double compactGap = 12;
 
+  // Линейный градиент для кнопок и акцентов
   static const LinearGradient brandGradient = LinearGradient(
     colors: [primary, secondary],
     begin: Alignment.centerLeft,
@@ -63,6 +66,7 @@ class AppTheme {
     BoxShadow(color: Color(0x0F0E1A33), blurRadius: 16, offset: Offset(0, -2)),
   ];
 
+  // Настройка Светлой темы (Light Theme). Здесь прописаны все цвета фона, текста и кнопок.
   static ThemeData light() {
     const colorScheme = ColorScheme(
       brightness: Brightness.light,
@@ -193,6 +197,7 @@ class AppTheme {
     );
   }
 
+  // Настройка Темной темы (Dark Theme). Используется при переключении режима в настройках.
   static ThemeData dark() {
     const colorScheme = ColorScheme(
       brightness: Brightness.dark,

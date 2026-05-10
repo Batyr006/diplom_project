@@ -10,6 +10,7 @@ import '../../../services/auth/auth_flow_exception.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import 'auth_shell.dart';
 
+// Экран установки нового пароля. Пользователь попадает сюда через Deep Link из письма.
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
 
@@ -31,6 +32,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     super.dispose();
   }
 
+  // Проверяет валидность полей и обновляет пароль в Supabase.
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -65,6 +67,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     }
   }
 
+  // Выходит из процесса восстановления и возвращает на экран входа.
   Future<void> _cancel() async {
     await AuthController.instance.cancelPasswordRecovery();
     if (!mounted) return;
@@ -82,6 +85,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Отображает форму сброса пароля (пароль и подтверждение).
     final auth = AuthController.instance;
     final language = context.watch<SettingsController>().language;
 

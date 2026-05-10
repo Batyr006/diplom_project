@@ -15,6 +15,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common/app_layout.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран импорта Syllabus. Позволяет загружать файлы (PDF, DOCX) и с помощью AI извлекать темы для изучения.
 class SyllabusImportScreen extends StatefulWidget {
   final String subjectId;
   final String subjectTitle;
@@ -68,6 +69,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     _loadUploads();
   }
 
+  // Загружает список ранее загруженных файлов (Syllabus) с сервера
   Future<void> _loadUploads({String? preferredUploadId}) async {
     setState(() => _isLoadingUploads = true);
     try {
@@ -119,6 +121,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     }
   }
 
+  // Открывает диалог выбора файла на устройстве и начинает загрузку на сервер
   Future<void> _pickAndUploadSyllabus() async {
     final language = context.read<SettingsController>().language;
     final result = await FilePicker.platform.pickFiles(
@@ -198,6 +201,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     }
   }
 
+  // Сохраняет выбранные темы в базу данных (прикрепляя их к предмету)
   Future<void> _saveSelectedTopics() async {
     final language = context.read<SettingsController>().language;
     final upload = _activeUpload;
@@ -321,6 +325,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     });
   }
 
+  // Подтверждает удаление загруженного файла Syllabus (и, по желанию, связанных с ним тем)
   Future<void> _confirmDeleteSyllabus(SyllabusFileRecord file) async {
     final language = context.read<SettingsController>().language;
 
@@ -502,6 +507,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
   Color _chipBackgroundColor(BuildContext context) =>
       Theme.of(context).colorScheme.surfaceContainerHighest;
 
+  // Главная функция отрисовки экрана импорта Syllabus
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -599,6 +605,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     );
   }
 
+  // Отрисовывает верхнюю часть экрана с заголовком и градиентом
   Widget _buildHero(AppLanguage language) {
     return Container(
       width: double.infinity,
@@ -651,6 +658,7 @@ class _SyllabusImportScreenState extends State<SyllabusImportScreen> {
     );
   }
 
+  // Отрисовывает карточку с прогресс-баром лимита импортов (например, 2 из 4)
   Widget _buildImportLimitCard(BuildContext context, AppLanguage language) {
     final usedImports = _uploads
         .where((upload) => upload.status.trim().toLowerCase() != 'deleted')

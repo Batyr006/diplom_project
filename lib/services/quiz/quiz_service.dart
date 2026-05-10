@@ -3,11 +3,13 @@ import '../../models/question.dart';
 import '../../models/quiz_difficulty.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для генерации тестов через ИИ.
 class QuizService {
   QuizService();
 
   final BackendApiService _api = const BackendApiService();
 
+  // Запрашивает у сервера генерацию 5 вопросов по выбранной теме.
   Future<List<Question>> generateQuiz({
     required String subjectTitle,
     required String topicTitle,

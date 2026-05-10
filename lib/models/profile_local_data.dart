@@ -1,3 +1,4 @@
+// Модель локальных данных профиля (расширенная информация о студенте).
 class ProfileLocalData {
   final String firstName;
   final String lastName;

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../models/topic.dart';
 import '../../services/topics/topics_service.dart';
 
+// Контроллер тем (Topics). Управляет списком учебных тем для каждого предмета.
 class TopicsController extends ChangeNotifier {
   static const int maxTopicsPerSubject = 4;
 
@@ -67,6 +68,7 @@ class TopicsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Загружает список тем (Topics) с бэкенда для указанного предмета (Subject)
   Future<void> loadTopicsForSubject(String subjectId) async {
     _isLoading = true;
     _error = null;
@@ -103,10 +105,12 @@ class TopicsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Создает новую тему (отправляет POST-запрос на сервер) и обновляет список в UI
+  // Добавляет новую тему (вручную или через импорт syllabus).
   Future<bool> addTopic({
     required String subjectId,
     required String title,
-    String sourceType = 'manual',
+    String? sourceType,
     String? sourceFileId,
     String? sourceUploadId,
   }) async {
@@ -118,7 +122,7 @@ class TopicsController extends ChangeNotifier {
       final created = await _service.createTopic(
         subjectId: subjectId,
         title: trimmed,
-        sourceType: sourceType,
+        sourceType: sourceType ?? 'manual',
         sourceFileId: sourceFileId,
         sourceUploadId: sourceUploadId,
       );
@@ -169,7 +173,9 @@ class TopicsController extends ChangeNotifier {
     }
   }
 
-  Future<void> deleteTopic(String topicId) async {
+  // Удаляет тему локально (чтобы мгновенно пропала из UI) и делает запрос на удаление с сервера
+  // Удаляет тему из базы данных и обновляет локальный список.
+  Future<void> deleteTopic(String subjectId, String topicId) async {
     final index = _topics.indexWhere((topic) => topic.id == topicId);
     if (index == -1) return;
 

@@ -12,6 +12,7 @@ import '../../../services/syllabus/syllabus_file_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран библиотеки силлабусов: управление загруженными файлами.
 class SyllabusLibraryScreen extends StatefulWidget {
   const SyllabusLibraryScreen({super.key});
 
@@ -38,6 +39,7 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
     });
   }
 
+  // Загружает список файлов с сервера.
   Future<void> _loadFiles() async {
     setState(() {
       _loading = true;
@@ -56,6 +58,7 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
     }
   }
 
+  // Удаляет файл (и опционально связанные темы).
   Future<void> _deleteFile(SyllabusFileRecord file) async {
     final language = context.read<SettingsController>().language;
     final shouldDeleteTopics = await showModalBottomSheet<bool>(
@@ -155,6 +158,7 @@ class _SyllabusLibraryScreenState extends State<SyllabusLibraryScreen> {
     }
   }
 
+  // Открывает выбор предмета для начала нового импорта.
   Future<void> _openImport() async {
     final language = context.read<SettingsController>().language;
     final subjectsController = context.read<SubjectsController>();
@@ -561,6 +565,7 @@ class _LimitCard extends StatelessWidget {
   }
 }
 
+// Помощник для адаптивной верстки. Содержит размеры отступов и радиусов для разных экранов.
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.language, required this.count});
 

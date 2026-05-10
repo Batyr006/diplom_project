@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/app_language.dart';
 
+// Класс для управления всеми текстовыми строками (локализация RU/KK/EN).
 class AppStrings {
   const AppStrings(this.language);
 
@@ -378,6 +379,7 @@ class AppStrings {
     },
   };
 
+  // Позволяет получать строку по ключу через [], например: strings['save'].
   String operator [](String key) {
     return _localized[language]?[key] ??
         _localized[AppLanguage.english]?[key] ??

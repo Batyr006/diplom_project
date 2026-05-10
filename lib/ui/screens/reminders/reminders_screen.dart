@@ -26,6 +26,7 @@ class _ReminderEditResult {
   final List<int> repeatDays;
 }
 
+// Экран напоминаний. Показывает список тем, которые нужно повторить, и позволяет добавлять новые.
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
 
@@ -241,6 +242,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     }
   }
 
+  // Фильтрует список напоминаний в зависимости от выбранной вкладки (Сегодня, Неделя, Месяц и т.д.)
   List<ReminderItem> _applyFilters(List<ReminderItem> items) {
     final now = DateTime.now();
 
@@ -272,6 +274,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     }).toList();
   }
 
+  // Открывает Bottom Sheet (шторку) для создания нового ручного напоминания
   Future<void> _showCreateReminderSheet(BuildContext context) async {
     final titleController = TextEditingController();
     final subjectController = TextEditingController();
@@ -495,6 +498,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     );
   }
 
+  // Переходит на экран конкретной темы (чтобы начать изучение), если она привязана к напоминанию
   void _openTopic(BuildContext context, ReminderItem reminder) {
     final language = context.read<SettingsController>().language;
     if (!reminder.canOpenTopic ||
@@ -550,6 +554,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
   }
 }
 
+// Карточка одного напоминания. Показывает название, предмет, прогресс и время.
 class _ReminderCard extends StatelessWidget {
   final ReminderItem reminder;
   final AppLanguage language;
@@ -737,6 +742,7 @@ class _ReminderCard extends StatelessWidget {
 // ─────────────────────────────────────────────
 // Modern reminder editor bottom sheet
 // ─────────────────────────────────────────────
+// Всплывающее окно (Bottom Sheet) для редактирования существующего напоминания
 class _ReminderEditorSheet extends StatefulWidget {
   final ReminderItem reminder;
   final AppLanguage language;
@@ -1156,8 +1162,13 @@ class _ReminderEditorSheetState extends State<_ReminderEditorSheet> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1ECFF),
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? const Color(0xFF232132)
+                          : const Color(0xFFF1ECFF),
                       borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: colorScheme.outline.withValues(alpha: 0.12),
+                      ),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,

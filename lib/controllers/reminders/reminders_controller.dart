@@ -4,6 +4,7 @@ import '../../models/reminder_item.dart';
 import '../../models/reminder_preferences.dart';
 import '../../services/reminders/reminders_service.dart';
 
+// Контроллер напоминаний. Управляет списком уведомлений о повторении материала.
 class RemindersController extends ChangeNotifier {
   static const int strongResultThreshold = 70;
 
@@ -62,6 +63,7 @@ class RemindersController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Загружает список напоминаний и пользовательские настройки (review hour и т.д.) с сервера.
   Future<void> loadReminders() async {
     _isLoading = true;
     _error = null;
@@ -108,6 +110,7 @@ class RemindersController extends ChangeNotifier {
     return 'Лимит тестов по этой теме исчерпан. Открой напоминания и создай новый цикл позже.';
   }
 
+  // Создает напоминание автоматически после прохождения теста. Расчитывает дату следующего повторения.
   Future<ReminderItem> createAutoReminder({
     required String subjectId,
     required String subjectTitle,
@@ -175,6 +178,7 @@ class RemindersController extends ChangeNotifier {
     return saved;
   }
 
+  // Позволяет пользователю вручную создать напоминание по любой теме.
   Future<ReminderItem> createManualReminder({
     required String title,
     String? subjectTitle,
@@ -233,6 +237,7 @@ class RemindersController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Удаляет напоминание (помечает как удаленное в БД).
   Future<void> deleteReminder(String reminderId) async {
     final index = _items.indexWhere((item) => item.id == reminderId);
     if (index == -1) return;

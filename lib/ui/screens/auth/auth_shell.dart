@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import '../../widgets/common/app_layout.dart';
 
+// Оболочка (Shell) для всех экранов авторизации. Задает общий фон и структуру.
 class AuthShell extends StatelessWidget {
   const AuthShell({
     super.key,
@@ -20,6 +21,7 @@ class AuthShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Определяем тему и цвета фона.
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 

@@ -6,6 +6,7 @@ import '../../models/app_settings.dart';
 import '../../services/settings/settings_service.dart';
 import '../../ui/text/app_strings.dart';
 
+// Контроллер настроек. Отвечает за смену языка, темы (темная/светлая) и статус уведомлений.
 class SettingsController extends ChangeNotifier {
   SettingsController({
     SettingsService? service,

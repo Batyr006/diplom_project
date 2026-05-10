@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 
 enum AppBadgeTone { neutral, primary, success, warning, danger }
 
+// Универсальная карточка с тенью, скруглением и поддержкой нажатия.
 class AppSurfaceCard extends StatelessWidget {
   const AppSurfaceCard({
     super.key,
@@ -56,6 +57,7 @@ class AppSurfaceCard extends StatelessWidget {
   }
 }
 
+// Кнопка с градиентным фоном и индикатором загрузки.
 class AppGradientButton extends StatelessWidget {
   const AppGradientButton({
     super.key,
@@ -137,6 +139,7 @@ class AppGradientButton extends StatelessWidget {
   }
 }
 
+// Горизонтальный индикатор прогресса (ProgressBar).
 class AppProgressBar extends StatelessWidget {
   const AppProgressBar({
     super.key,
@@ -186,6 +189,7 @@ class AppProgressBar extends StatelessWidget {
   }
 }
 
+// Текстовый бейдж (метка) с иконкой и разными цветовыми схемами (success, danger и т.д.).
 class AppBadge extends StatelessWidget {
   const AppBadge({
     super.key,
@@ -248,6 +252,7 @@ class AppBadge extends StatelessWidget {
   }
 }
 
+// Кнопка-переключатель (Pill) для выбора одного из вариантов.
 class AppChoicePill extends StatelessWidget {
   const AppChoicePill({
     super.key,
@@ -302,6 +307,7 @@ class AppChoicePill extends StatelessWidget {
   }
 }
 
+// Квадратный бейдж с иконкой и фоновым градиентом.
 class AppIconBadge extends StatelessWidget {
   const AppIconBadge({
     super.key,

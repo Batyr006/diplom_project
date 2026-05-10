@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 /// Service for showing local notifications when the app is in the foreground.
 /// Works like WhatsApp — shows a notification banner with sound even when
 /// the app is open.
+// Сервис для отображения локальных уведомлений (баннеров) при работе приложения.
 class LocalNotificationService {
   LocalNotificationService._();
 
@@ -24,6 +25,7 @@ class LocalNotificationService {
 
   /// Initialize the local notification plugin.
   /// Call this once at app startup, after [WidgetsFlutterBinding.ensureInitialized].
+  // Настройка плагина уведомлений для Android и iOS.
   Future<void> initialize() async {
     if (_initialized || kIsWeb) return;
 
@@ -79,6 +81,7 @@ class LocalNotificationService {
 
   /// Show a notification from a push message (when app is in foreground).
   /// This mimics the WhatsApp behavior — sound + banner even when app is open.
+  // Показывает всплывающее уведомление (вызывается при получении Push-сообщения).
   Future<void> showPushNotification({
     required String title,
     required String body,

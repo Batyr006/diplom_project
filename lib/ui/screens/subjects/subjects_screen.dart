@@ -15,6 +15,7 @@ import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 import '../../widgets/subjects/subject_card.dart';
 
+// Главный экран приложения: Список предметов пользователя
 class SubjectsScreen extends StatefulWidget {
   const SubjectsScreen({super.key});
 
@@ -23,6 +24,7 @@ class SubjectsScreen extends StatefulWidget {
 }
 
 class _SubjectsScreenState extends State<SubjectsScreen> {
+  // Инициализация экрана: загружаем предметы и темы с бэкенда сразу при открытии
   @override
   void initState() {
     super.initState();
@@ -41,6 +43,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
     );
   }
 
+  // Показывает всплывающее окно (Bottom Sheet) для добавления нового предмета
   void _tryOpenAddSubjectSheet() {
     final controller = context.read<SubjectsController>();
     final language = context.read<SettingsController>().language;
@@ -115,6 +118,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
     );
   }
 
+  // Главная функция отрисовки. Собирает весь экран по кусочкам.
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -379,6 +383,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
   }
 }
 
+// Обращается к ИИ (AiSubjectService), чтобы проверить адекватность названия предмета
 Future<String?> _resolveSubjectTitle({
   required BuildContext context,
   required String attemptedTitle,
@@ -462,6 +467,7 @@ List<String> _buildSuggestions({
   return suggestions;
 }
 
+// Всплывающее окно со списком вариантов от ИИ (например: "Вы имели в виду: Математика?")
 Future<String?> _showSubjectSuggestionsDialog({
   required BuildContext context,
   required String attemptedTitle,
@@ -502,6 +508,7 @@ Future<String?> _showSubjectSuggestionsDialog({
   );
 }
 
+// Виджет, который показывается, когда у пользователя еще нет ни одного предмета (Пустой экран)
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 
@@ -562,6 +569,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+// Круглая кнопка "+" (Floating Action Button) для добавления нового предмета
 class _AddSubjectFab extends StatelessWidget {
   const _AddSubjectFab({required this.onPressed});
 
@@ -599,6 +607,7 @@ class _AddSubjectFab extends StatelessWidget {
   }
 }
 
+// Универсальная функция, которая рисует "шторку" снизу экрана с полем ввода
 Future<void> _showSubjectBottomSheet({
   required BuildContext context,
   required String title,
@@ -697,6 +706,7 @@ Future<void> _showSubjectBottomSheet({
   );
 }
 
+// Диалоговое окно для подтверждения удаления предмета
 Future<void> _confirmDeleteSubject(
   BuildContext context,
   Subject subject,

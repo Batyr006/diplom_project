@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран аналитики: отображает статистику сильных и слабых тем пользователя.
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
 
@@ -160,6 +161,7 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
+  // Возвращает цвет точки индикатора в зависимости от процента успеха.
   Color _dotColor(int percent) {
     if (percent >= 85) return const Color(0xFF12B76A);
     if (percent >= 70) return const Color(0xFF3538CD);
@@ -573,6 +575,7 @@ class _AnalyticsData {
   }
 }
 
+// Класс для агрегации статистики по теме.
 class _TopicAgg {
   final String subject;
   final List<int> _scores = [];

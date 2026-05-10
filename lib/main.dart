@@ -5,6 +5,7 @@ import 'services/push_notification_service.dart';
 import 'services/auth/deep_link_service.dart';
 import 'config/app_secrets.dart';
 
+// Точка входа в мобильное приложение (старт программы)
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 

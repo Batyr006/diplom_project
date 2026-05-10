@@ -1,6 +1,7 @@
 import '../../models/app_language.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для получения объяснений учебных тем от ИИ (генерация контента).
 class AiExplainService {
   final BackendApiService _api = const BackendApiService();
 

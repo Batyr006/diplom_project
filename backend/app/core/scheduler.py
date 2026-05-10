@@ -49,8 +49,6 @@ async def send_daily_engagement_push():
         # Log to notification history (as system)
         try:
             client.table("notification_logs").insert({
-                "sender_id": "system_scheduler",
-                "target_user_id": "broadcast",
                 "title": title,
                 "body": body,
                 "sent_count": sent,
@@ -63,22 +61,36 @@ async def send_daily_engagement_push():
         logger.error(f"Scheduler: Error during daily push task: {e}")
 
 
+from app.services.reminder_service import reminder_service
+
+def dispatch_reminders_job():
+    try:
+        res = reminder_service.dispatch_due_reminders()
+        if res.processed > 0:
+            logger.info(f"Scheduler: Processed {res.processed} due reminders (sent: {res.sent}, skipped: {res.skipped}).")
+    except Exception as e:
+        logger.error(f"Scheduler: Error dispatching reminders: {e}")
+
 def start_scheduler():
     """Start the APScheduler for background tasks."""
     if scheduler.running:
         return
         
-    # Schedule the engagement push:
-    # Option 1: Run every day at 10:00 AM (Production)
+    # Schedule the engagement push (daily at 10:00 UTC)
     scheduler.add_job(
         send_daily_engagement_push, 
         CronTrigger(hour=10, minute=0, timezone=pytz.UTC), 
         id="daily_engagement_push", 
         replace_existing=True
     )
-    
-    # Option 2: For testing, you can uncomment the line below to run every minute!
-    # scheduler.add_job(send_daily_engagement_push, IntervalTrigger(minutes=1), id="test_push", replace_existing=True)
+
+    # Schedule the dynamic reminders check (every minute)
+    scheduler.add_job(
+        dispatch_reminders_job,
+        IntervalTrigger(minutes=1),
+        id="dispatch_reminders",
+        replace_existing=True
+    )
 
     scheduler.start()
     logger.info("Scheduler started successfully.")

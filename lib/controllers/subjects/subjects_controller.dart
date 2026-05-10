@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../models/subject.dart';
 import '../../services/subjects/subjects_service.dart';
 
+// Контроллер для управления списком предметов (Subjects).
+// Хранит данные в памяти и связывается с бэкендом (SubjectsService).
+// Контроллер предметов (Subjects). Загружает список учебных дисциплин пользователя.
 class SubjectsController extends ChangeNotifier {
   static const int maxSubjects = 3;
 
@@ -57,6 +60,7 @@ class SubjectsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Загружает список предметов с сервера и обновляет UI
   Future<void> loadSubjects() async {
     _isLoading = true;
     _error = null;
@@ -77,6 +81,7 @@ class SubjectsController extends ChangeNotifier {
     }
   }
 
+  // Создает новый предмет (отправляет на бэкенд) и добавляет его в начало списка
   Future<bool> addSubject(String title) async {
     final trimmed = title.trim();
     if (trimmed.isEmpty || hasReachedLimit) return false;
@@ -93,6 +98,7 @@ class SubjectsController extends ChangeNotifier {
     }
   }
 
+  // Изменяет название существующего предмета
   Future<bool> updateSubject(String id, String newTitle) async {
     final trimmed = newTitle.trim();
     if (trimmed.isEmpty) return false;
@@ -118,6 +124,7 @@ class SubjectsController extends ChangeNotifier {
     }
   }
 
+  // Удаляет предмет локально и отправляет запрос на удаление на сервер
   Future<void> deleteSubject(String id) async {
     final index = _subjects.indexWhere((subject) => subject.id == id);
     if (index == -1) return;

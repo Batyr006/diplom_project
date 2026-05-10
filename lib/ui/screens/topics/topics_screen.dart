@@ -12,6 +12,7 @@ import '../../theme/app_responsive.dart';
 import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Главный экран со списком тем (Topics) для конкретного предмета
 class TopicsScreen extends StatelessWidget {
   const TopicsScreen({
     super.key,
@@ -41,6 +42,7 @@ class TopicsScreen extends StatelessWidget {
           return _TopicsEmptyState(adaptive: adaptive);
         }
 
+        // Основной список (ListView), рисует карточки тем одну за другой
         return ListView.separated(
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.fromLTRB(horizontal, 4, horizontal, 120),
@@ -83,6 +85,8 @@ class TopicsScreen extends StatelessWidget {
   }
 }
 
+// Показывает всплывающее меню (Bottom Sheet) для создания новой темы.
+// Срабатывает при нажатии на кнопку "+" на экране предметов/тем.
 Future<void> showCreateTopicFlow({
   required BuildContext context,
   required String subjectId,
@@ -177,6 +181,7 @@ Future<void> showCreateTopicFlow({
   );
 }
 
+// Показывает всплывающее меню для редактирования (изменения названия) уже существующей темы
 Future<void> showEditTopicFlow({
   required BuildContext context,
   required String subjectId,
@@ -257,6 +262,8 @@ Future<void> showEditTopicFlow({
   );
 }
 
+// Обращается к ИИ (AiTopicService), чтобы проверить, правильно ли пользователь назвал тему,
+// и не написал ли он бессмыслицу (валидация названия темы)
 Future<String?> _resolveTopicTitle({
   required BuildContext context,
   required String subjectTitle,
@@ -389,6 +396,8 @@ Future<String?> _showSuggestionsDialog({
   );
 }
 
+// Виджет отдельной карточки темы (TopicTile). 
+// Рисует белый прямоугольник, кружок статуса (галочка) и меню "Три точки"
 class _TopicTile extends StatelessWidget {
   const _TopicTile({
     required this.adaptive,
@@ -498,6 +507,7 @@ class _TopicTile extends StatelessWidget {
 
 enum _TopicMenuAction { edit, delete }
 
+// Виджет, который показывается, когда тем еще нет (Пустое состояние)
 class _TopicsEmptyState extends StatelessWidget {
   const _TopicsEmptyState({required this.adaptive});
 
@@ -556,6 +566,8 @@ class _TopicsEmptyState extends StatelessWidget {
   }
 }
 
+// Универсальная функция, которая рисует "шторку" снизу экрана (Bottom Sheet)
+// с полем для ввода текста (используется и для создания, и для редактирования)
 Future<void> _showTopicBottomSheet({
   required BuildContext context,
   required String title,
@@ -655,6 +667,7 @@ Future<void> _showTopicBottomSheet({
   );
 }
 
+// Показывает диалоговое окно для подтверждения удаления темы
 Future<void> _confirmDeleteTopic(BuildContext context, Topic topic) async {
   final language = context.read<SettingsController>().language;
   final t = context.read<SettingsController>().strings;
@@ -696,10 +709,11 @@ Future<void> _confirmDeleteTopic(BuildContext context, Topic topic) async {
 
   if (result == true) {
     if (!context.mounted) return;
-    await context.read<TopicsController>().deleteTopic(topic.id);
+    await context.read<TopicsController>().deleteTopic(topic.subjectId, topic.id);
   }
 }
 
+// Показывает маленькое уведомление (SnackBar) снизу экрана (например: "Тема добавлена" или ошибка)
 void _showTopicMessage(
   BuildContext context,
   String message, {

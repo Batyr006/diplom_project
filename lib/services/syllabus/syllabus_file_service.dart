@@ -7,6 +7,7 @@ import '../../models/syllabus_file_record.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для работы с файлами силлабусов (загрузка, парсинг, удаление).
 class SyllabusFileService {
   static const int maxFileSizeBytes = 10 * 1024 * 1024;
   static const Set<String> allowedExtensions = {
@@ -45,6 +46,7 @@ class SyllabusFileService {
     return files.isEmpty ? null : files.first;
   }
 
+  // Загружает файл на сервер и запускает процесс извлечения тем через ИИ.
   Future<SyllabusFileRecord> uploadAndProcessSyllabus({
     required String subjectId,
     required String subjectTitle,

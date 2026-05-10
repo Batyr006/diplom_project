@@ -6,6 +6,7 @@ import '../../../controllers/settings/settings_controller.dart';
 import '../../../routes/routes.dart';
 import '../../theme/app_theme.dart';
 
+// Главная оболочка приложения (Bottom Shell). Содержит нижнее меню навигации и отображает текущую страницу.
 class BottomShell extends StatelessWidget {
   final Widget child;
   final String location;
@@ -38,6 +39,7 @@ class BottomShell extends StatelessWidget {
     return !isFullscreenTopicFlow;
   }
 
+  // Обработка нажатия на элемент меню. Перенаправляет пользователя по соответствующему пути.
   void _goByIndex(BuildContext context, int index) {
     switch (index) {
       case 0:
@@ -162,6 +164,7 @@ class BottomShell extends StatelessWidget {
   }
 }
 
+// Виджет элемента нижнего меню (иконка + текст)
 class _BottomNavItem extends StatelessWidget {
   const _BottomNavItem({
     required this.icon,

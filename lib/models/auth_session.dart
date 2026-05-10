@@ -1,3 +1,4 @@
+// Модель данных пользователя. Хранит ID, email, роль и статус подтверждения почты.
 class AppUser {
   const AppUser({
     required this.id,
@@ -32,6 +33,7 @@ class AppUser {
   };
 }
 
+// Модель сессии авторизации. Содержит токены доступа (JWT) и данные пользователя.
 class AuthSession {
   const AuthSession({
     required this.accessToken,
@@ -47,6 +49,7 @@ class AuthSession {
   final String? tokenType;
   final AppUser user;
 
+  // Создает объект сессии из JSON (access_token, refresh_token и данные пользователя).
   factory AuthSession.fromJson(Map<String, dynamic> json) {
     return AuthSession(
       accessToken: (json['access_token'] as String? ?? '').trim(),
