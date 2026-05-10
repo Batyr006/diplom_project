@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+// Кандидат на тему из силлабуса (предварительный список перед импортом).
 @immutable
 class SyllabusTopicCandidate {
   final String title;

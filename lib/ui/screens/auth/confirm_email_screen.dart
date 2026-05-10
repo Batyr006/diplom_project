@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import 'auth_shell.dart';
 
+// Экран подтверждения email. Показывается после регистрации, если требуется верификация почты.
 class ConfirmEmailScreen extends StatefulWidget {
   const ConfirmEmailScreen({super.key, required this.email});
 
@@ -20,6 +21,7 @@ class ConfirmEmailScreen extends StatefulWidget {
 }
 
 class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
+  // Отправляет запрос на повторную отправку письма с кодом подтверждения.
   Future<void> _resendEmail() async {
     if (widget.email.trim().isEmpty) return;
 
@@ -56,6 +58,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Собирает интерфейс с инструкциями для пользователя.
     final auth = AuthController.instance;
     final settings = context.watch<SettingsController>();
     final language = settings.language;

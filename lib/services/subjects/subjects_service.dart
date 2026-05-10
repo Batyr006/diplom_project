@@ -2,11 +2,13 @@ import '../../models/subject.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для управления списком учебных предметов.
 class SubjectsService {
   SubjectsService();
 
   final BackendApiService _api = const BackendApiService();
 
+  // Получает список всех предметов текущего пользователя.
   Future<List<Subject>> fetchSubjects() async {
     if (!AuthSessionStore.instance.isAuthenticated) {
       return [];

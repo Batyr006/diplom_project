@@ -1,6 +1,7 @@
 import '../../models/app_language.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для разбора ошибок в тестах. ИИ объясняет, почему выбранный ответ неверен.
 class AiQuizReviewService {
   final BackendApiService _api = const BackendApiService();
 

@@ -13,6 +13,7 @@ import '../../widgets/common/app_layout.dart';
 import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран темы. Показывает заголовок темы и предлагает действия: Изучить (AI) или Пройти тест.
 class TopicScreen extends StatelessWidget {
   const TopicScreen({
     super.key,
@@ -25,6 +26,7 @@ class TopicScreen extends StatelessWidget {
   final String subjectTitle;
   final String subjectId;
 
+  // Главная функция отрисовки экрана темы
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsController>();
@@ -322,6 +324,7 @@ Future<QuizDifficulty?> _showQuizDifficultyPicker(BuildContext context) {
   );
 }
 
+// Карточка действия на экране темы (например, кнопка "Пройти тест")
 class _TopicActionCard extends StatelessWidget {
   const _TopicActionCard({
     required this.adaptive,

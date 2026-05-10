@@ -2,6 +2,7 @@ import '../../models/app_language.dart';
 import '../../models/syllabus_topic_candidate.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для извлечения учебных тем из текста силлабуса (парсинг документа через ИИ).
 class AiSyllabusService {
   final BackendApiService _api = const BackendApiService();
 

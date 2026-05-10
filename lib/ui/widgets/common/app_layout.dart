@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 
+// Ограничивает ширину контента для удобного чтения на планшетах и вебе.
 class AppViewport extends StatelessWidget {
   const AppViewport({
     super.key,
@@ -35,6 +36,7 @@ class AppViewport extends StatelessWidget {
   }
 }
 
+// Ограничивает ширину контента по стандартам дизайна.
 class AppContentWidth extends StatelessWidget {
   const AppContentWidth({
     super.key,
@@ -56,6 +58,7 @@ class AppContentWidth extends StatelessWidget {
   }
 }
 
+// Шапка с градиентным фоном, заголовком и подзаголовком.
 class AppGradientHeader extends StatelessWidget {
   const AppGradientHeader({
     super.key,
@@ -95,7 +98,7 @@ class AppGradientHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (hasControls) ...[
-              Row(children: [?leading, const Spacer(), ?trailing]),
+              Row(children: [if (leading != null) leading!, const Spacer(), if (trailing != null) trailing!]),
               const SizedBox(height: 12),
             ],
             Text(
@@ -136,6 +139,7 @@ class AppGradientHeader extends StatelessWidget {
   }
 }
 
+// Фоновый слой с декоративными светящимися кругами.
 class AppAmbientBackground extends StatelessWidget {
   const AppAmbientBackground({
     super.key,
@@ -185,6 +189,7 @@ class AppAmbientBackground extends StatelessWidget {
   }
 }
 
+// Кнопка действия в шапке (например, назад или настройки).
 class AppHeaderActionButton extends StatelessWidget {
   const AppHeaderActionButton({
     super.key,

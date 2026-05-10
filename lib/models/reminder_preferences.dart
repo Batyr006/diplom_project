@@ -1,3 +1,4 @@
+// Настройки напоминаний пользователя (время обзора, интервалы повторений).
 class ReminderPreferences {
   final String defaultReviewTime;
   final int defaultManualDays;

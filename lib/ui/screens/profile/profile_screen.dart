@@ -26,6 +26,7 @@ const List<_AvatarPreset> _avatarPresets = [
   _AvatarPreset(id: 'nova', colors: [Color(0xFF377DFF), Color(0xFF6C63FF)]),
 ];
 
+// Экран профиля пользователя. Показывает статистику, аватар и меню настроек.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -42,6 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _processing = false;
   bool _openingEditProfile = false;
 
+  // Инициализация экрана: загружаем данные профиля с сервера и из локального хранилища
   @override
   void initState() {
     super.initState();
@@ -76,6 +78,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  // Открывает экран редактирования профиля (где можно изменить имя)
   Future<void> _editProfile() async {
     if (_openingEditProfile) return;
     setState(() => _openingEditProfile = true);
@@ -97,6 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  // Открывает BottomSheet со списком аватаров для выбора
   Future<void> _changeAvatar() async {
     final language = context.read<SettingsController>().language;
     final presetId = await showModalBottomSheet<String>(
@@ -118,6 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     setState(() => _localData = updatedLocalData);
   }
 
+  // Выход из аккаунта. Очищает все локальные данные и возвращает на экран логина.
   Future<void> _signOut() async {
     final auth = AuthController.instance;
     setState(() => _processing = true);
@@ -157,6 +162,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return 'Student';
   }
 
+  // Главная функция отрисовки экрана профиля.
   @override
   Widget build(BuildContext context) {
     final auth = AuthController.instance;
@@ -666,6 +672,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
+// Виджет для отдельного элемента статистики (например, кружок с иконкой и текстом "Средний балл")
 class _StatItem extends StatelessWidget {
   const _StatItem({
     required this.icon,
@@ -713,6 +720,7 @@ class _StatItem extends StatelessWidget {
   }
 }
 
+// Верхняя часть экрана (Hero Header), содержащая градиентный фон и заголовок
 class _ProfileHeroHeader extends StatelessWidget {
   const _ProfileHeroHeader({required this.title});
 
@@ -745,6 +753,7 @@ class _ProfileHeroHeader extends StatelessWidget {
   }
 }
 
+// Кнопка в виде карточки со стрелочкой (используется для переходов в Админку, Настройки и т.д.)
 class _ProfileActionTile extends StatelessWidget {
   const _ProfileActionTile({
     required this.icon,

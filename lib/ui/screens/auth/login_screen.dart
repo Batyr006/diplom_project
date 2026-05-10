@@ -15,6 +15,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import 'auth_shell.dart';
 
+// Экран авторизации (Login Screen). Отображает форму для ввода email и пароля.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -23,9 +24,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  // Ключ формы, используется для валидации (проверки) введенных данных
   final _formKey = GlobalKey<FormState>();
+  // Контроллер для чтения текста из поля Email
   final _emailCtrl = TextEditingController();
+  // Контроллер для чтения текста из поля Пароля
   final _passwordCtrl = TextEditingController();
+  // Состояние: скрыт ли пароль точками (true - скрыт)
   bool _obscure = true;
 
   @override
@@ -35,6 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  // Функция, которая срабатывает при нажатии на кнопку "Войти"
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final settingsController = context.read<SettingsController>();
@@ -81,6 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ).showSnackBar(SnackBar(content: Text(friendly)));
   }
 
+  // Главный метод построения UI. Отрисовывает все "дивы" и компоненты на экране.
   @override
   Widget build(BuildContext context) {
     final auth = AuthController.instance;
@@ -107,6 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Поле ввода: Email
                 AuthTextField(
                   controller: _emailCtrl,
                   label: t['email'],
@@ -133,6 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                 ),
                 const SizedBox(height: 18),
+                // Поле ввода: Пароль
                 AuthTextField(
                   controller: _passwordCtrl,
                   label: t['password'],
@@ -168,6 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                 ),
                 const SizedBox(height: 8),
+                // Кнопка: "Забыли пароль?" (перенаправляет на экран восстановления)
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
@@ -189,12 +199,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
+                // Главная кнопка: "Войти"
                 AuthGradientButton(
                   label: t['loginAction'],
                   isLoading: auth.isLoading,
                   onPressed: auth.isLoading ? null : _submit,
                 ),
                 const SizedBox(height: 20),
+                // Нижняя ссылка: "Нет аккаунта? Зарегистрироваться"
                 AuthFooterLink(
                   leadingText: '${t['dontHaveAccount']} ',
                   actionText: t['signUpAction'],

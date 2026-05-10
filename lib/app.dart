@@ -12,9 +12,12 @@ import 'routes/app_router.dart';
 import 'ui/theme/app_theme.dart';
 import 'ui/widgets/common/app_branding.dart';
 
+// Главный виджет приложения, настраивает провайдеры (стейт-менеджмент), темы и роутер (навигацию)
+// Главный виджет приложения (MyApp). Здесь настраивается навигация, темы и глобальные провайдеры.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // Основной метод сборки приложения. Настраивает MaterialApp и MultiProvider.
   @override
   Widget build(BuildContext context) {
     return MultiProvider(

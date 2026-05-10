@@ -4,6 +4,7 @@ import '../../models/profile_local_data.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для управления профилем пользователя (сохранение в БД и локально).
 class ProfileService {
   final BackendApiService _api = const BackendApiService();
 
@@ -20,6 +21,7 @@ class ProfileService {
   static const _avatarPresetKey = 'profile.avatar_preset';
   static const _customAvatarPathKey = 'profile.custom_avatar_path';
 
+  // Гарантирует наличие записи профиля в базе данных (создает, если нет).
   Future<void> ensureProfileExists() async {
     if (!AuthSessionStore.instance.isAuthenticated) return;
 
@@ -46,6 +48,7 @@ class ProfileService {
     await _api.patchJson('/profile/name', {'full_name': fullName.trim()});
   }
 
+  // Обновляет расширенные данные профиля (ФИО, ВУЗ, био и т.д.) на сервере.
   Future<void> updateProfileDetails(ProfileLocalData data) async {
     if (!AuthSessionStore.instance.isAuthenticated) {
       throw Exception('Not authenticated');

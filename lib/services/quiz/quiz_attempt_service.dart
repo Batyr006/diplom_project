@@ -3,9 +3,11 @@ import '../../models/quiz_difficulty.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для сохранения результатов прохождения тестов.
 class QuizAttemptService {
   final BackendApiService _api = const BackendApiService();
 
+  // Отправляет результаты теста (количество правильных ответов и сами ответы) на сервер.
   Future<String> saveAttempt({
     required String subjectId,
     required String topicId,

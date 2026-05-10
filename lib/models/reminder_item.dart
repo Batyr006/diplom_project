@@ -70,6 +70,7 @@ extension ReminderOutcomeX on ReminderOutcome {
   }
 }
 
+// Модель напоминания. Содержит дату повторения, статус и информацию о теме.
 @immutable
 class ReminderItem {
   final String id;
@@ -110,6 +111,7 @@ class ReminderItem {
     required this.lastNotifiedAt,
   });
 
+  // Вычисляет, сколько попыток теста осталось для этого напоминания.
   int get attemptsRemaining {
     final remaining = maxAttempts - attemptsUsed;
     return remaining < 0 ? 0 : remaining;
@@ -121,6 +123,7 @@ class ReminderItem {
     return !isDeleted && topicId != null && topicId!.trim().isNotEmpty;
   }
 
+  // Создает копию объекта с измененными полями (необходимо для обновления состояния).
   ReminderItem copyWith({
     DateTime? dueDate,
     ReminderSourceType? sourceType,
@@ -155,6 +158,7 @@ class ReminderItem {
     );
   }
 
+  // Превращает JSON-ответ от сервера в объект ReminderItem.
   factory ReminderItem.fromJson(Map<String, dynamic> json) {
     return ReminderItem(
       id: json['id'] as String,
@@ -181,6 +185,7 @@ class ReminderItem {
     );
   }
 
+  // Подготавливает данные для отправки на сервер при создании нового напоминания.
   Map<String, dynamic> toInsertJson() {
     return {
       'subject_id': subjectId,
@@ -200,6 +205,7 @@ class ReminderItem {
     };
   }
 
+  // Подготавливает данные для обновления существующего напоминания на сервере.
   Map<String, dynamic> toUpdateJson() {
     return {
       'subject_id': subjectId,

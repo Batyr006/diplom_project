@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+// Файл с секретами и настройками подключения. Определяет URL бэкенда в зависимости от платформы.
 class AppSecrets {
   AppSecrets._();
 

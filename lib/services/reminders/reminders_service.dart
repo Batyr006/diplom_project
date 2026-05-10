@@ -3,6 +3,7 @@ import '../../models/reminder_preferences.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для управления напоминаниями (интервальные повторения).
 class RemindersService {
   final BackendApiService _api = const BackendApiService();
 
@@ -29,6 +30,7 @@ class RemindersService {
     return ReminderPreferences.fromJson(data);
   }
 
+  // Получает список всех активных напоминаний пользователя.
   Future<List<ReminderItem>> fetchReminders() async {
     if (!AuthSessionStore.instance.isAuthenticated) {
       return [];
@@ -41,6 +43,7 @@ class RemindersService {
         .toList();
   }
 
+  // Создает новое напоминание (вручную или автоматически после теста).
   Future<ReminderItem> createReminder(ReminderItem reminder) async {
     if (!AuthSessionStore.instance.isAuthenticated) {
       throw Exception('User is not authenticated');

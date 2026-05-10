@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'auth/auth_session_store.dart';
 import 'local_notification_service.dart';
@@ -12,7 +13,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   debugPrint('Handling a background message: ${message.messageId}');
 }
 
+// Сервис Push-уведомлений. Отвечает за получение токена устройства (FCM) и его регистрацию на сервере.
 class PushNotificationService {
+  static const String _pendingTokenKey = 'pending_fcm_token';
+
   final String baseUrl;
 
   PushNotificationService({required this.baseUrl});
@@ -82,9 +86,11 @@ class PushNotificationService {
     }
   }
 
+  // Получает текущий токен от Firebase Cloud Messaging и отправляет его в базу данных бэкенда.
   Future<void> registerCurrentToken() async {
     final token = await FirebaseMessaging.instance.getToken();
     if (token != null) {
+      await _storePendingToken(token);
       await saveTokenToServer(token);
     }
   }
@@ -92,8 +98,10 @@ class PushNotificationService {
   Future<void> saveTokenToServer(String fcmToken) async {
     debugPrint('FCM Token: $fcmToken');
     final accessToken = AuthSessionStore.instance.accessToken;
+    final prefs = await SharedPreferences.getInstance();
 
     if (accessToken == null || accessToken.trim().isEmpty) {
+      await prefs.setString(_pendingTokenKey, fcmToken);
       return; // Wait until user is logged in
     }
 
@@ -109,12 +117,29 @@ class PushNotificationService {
 
       if (response.statusCode == 200) {
         debugPrint('FCM token successfully registered on backend');
+        await prefs.remove(_pendingTokenKey);
       } else {
         debugPrint('Failed to register FCM token: ${response.body}');
+        await prefs.setString(_pendingTokenKey, fcmToken);
       }
     } catch (e) {
       debugPrint('Error sending FCM token to backend: $e');
+      await prefs.setString(_pendingTokenKey, fcmToken);
     }
+  }
+
+  Future<void> syncPendingToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    final pendingToken = prefs.getString(_pendingTokenKey);
+    if (pendingToken == null || pendingToken.trim().isEmpty) {
+      return;
+    }
+    await saveTokenToServer(pendingToken);
+  }
+
+  Future<void> _storePendingToken(String token) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_pendingTokenKey, token);
   }
 
   String get _platformName {

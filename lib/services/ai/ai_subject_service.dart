@@ -2,6 +2,7 @@ import '../../models/app_language.dart';
 import '../../models/topic_validation_result.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для валидации названий предметов через ИИ.
 class AiSubjectService {
   final BackendApiService _api = const BackendApiService();
 

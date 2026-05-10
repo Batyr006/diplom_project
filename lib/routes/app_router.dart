@@ -27,12 +27,14 @@ import '../ui/screens/topics/topic_quiz_screen.dart';
 import '../ui/screens/topics/topic_screen.dart';
 import 'routes.dart';
 
+// Главный маршрутизатор приложения (GoRouter). Отвечает за навигацию и защиту экранов (редирект на логин, если нет токена).
 class AppRouter {
   static final AuthController _auth = AuthController.instance;
 
   static final GoRouter router = GoRouter(
     initialLocation: Routes.splash,
     refreshListenable: _auth,
+    // Логика перенаправления: проверяет, залогинен ли пользователь и куда он пытается зайти.
     redirect: (context, state) {
       final isReady = _auth.isReady;
       final isLoggedIn = _auth.isAuthenticated;

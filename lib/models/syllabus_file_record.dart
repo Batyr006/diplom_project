@@ -1,5 +1,6 @@
 import 'syllabus_topic_candidate.dart';
 
+// Запись о загруженном файле силлабуса и результатах извлечения тем.
 class SyllabusFileRecord {
   const SyllabusFileRecord({
     required this.id,
@@ -32,6 +33,7 @@ class SyllabusFileRecord {
   bool get hasExtractedText => (extractedText ?? '').trim().isNotEmpty;
   bool get hasTopics => topics.isNotEmpty;
 
+  // Загружает данные о силлабусе из JSON, включая список извлеченных ИИ тем.
   factory SyllabusFileRecord.fromJson(Map<String, dynamic> json) {
     final rawTopicsSource = json['topics_json'] ?? json['topics'];
     final rawTopics = rawTopicsSource is List<dynamic>

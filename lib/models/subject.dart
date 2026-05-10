@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+// Модель учебного предмета.
 @immutable
 class Subject {
   final String id;

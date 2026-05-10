@@ -2,9 +2,11 @@ import '../../models/app_language.dart';
 import '../../models/topic_validation_result.dart';
 import '../api/backend_api_service.dart';
 
+// Сервис для проверки корректности темы (чтобы тема соответствовала предмету).
 class AiTopicService {
   final BackendApiService _api = const BackendApiService();
 
+  // Проверяет название темы через ИИ на соответствие предмету и отсутствие спама.
   Future<TopicValidationResult> validateTopic({
     required String subjectTitle,
     required String topicTitle,

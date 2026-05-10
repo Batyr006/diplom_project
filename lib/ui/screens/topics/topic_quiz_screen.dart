@@ -18,6 +18,7 @@ import '../../widgets/common/app_layout.dart';
 import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран тестирования (Quiz). Позволяет пользователю пройти тест по теме и показывает результаты.
 class TopicQuizScreen extends StatefulWidget {
   const TopicQuizScreen({
     super.key,
@@ -78,6 +79,7 @@ class _TopicQuizScreenState extends State<TopicQuizScreen> {
     super.dispose();
   }
 
+  // Обрабатывает завершение теста. Сохраняет результаты на сервере и создает напоминание (если нужно).
   Future<void> _handleQuizFinished(TopicQuizController controller) async {
     controller.markPostQuizHandled();
     final settings = context.read<SettingsController>();
@@ -262,6 +264,7 @@ class _TopicQuizScreenState extends State<TopicQuizScreen> {
   }
 }
 
+// Верхняя шапка теста (Header). Показывает прогресс-бар или итоговый балл, если тест завершен.
 class _QuizHeader extends StatelessWidget {
   const _QuizHeader({
     required this.adaptive,
@@ -441,6 +444,7 @@ class _QuizHeader extends StatelessWidget {
   }
 }
 
+// Основной контент теста. Переключается между состояниями загрузки, ошибки, вопроса и результатов.
 class _QuizContent extends StatelessWidget {
   const _QuizContent({
     required this.adaptive,
@@ -469,7 +473,7 @@ class _QuizContent extends StatelessWidget {
     }
 
     if (controller.isFinished) {
-      return _ResultCard(
+      return _ResultCardResponsive(
         adaptive: adaptive,
         correctAnswers: controller.correctAnswers,
         totalQuestions: controller.totalQuestions,
@@ -514,6 +518,7 @@ class _QuizContent extends StatelessWidget {
   }
 }
 
+// Карточка с вопросом теста. Показывает текст вопроса и варианты ответов.
 class _QuestionCard extends StatelessWidget {
   const _QuestionCard({
     required this.adaptive,
@@ -635,6 +640,7 @@ class _QuestionCard extends StatelessWidget {
   }
 }
 
+// Карточка с результатами пройденного теста. Показывает статистику и кнопку просмотра ошибок.
 class _ResultCard extends StatelessWidget {
   const _ResultCard({
     required this.adaptive,
@@ -666,7 +672,9 @@ class _ResultCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppSurfaceCard(
+          SizedBox(
+            width: double.infinity,
+            child: AppSurfaceCard(
             padding: const EdgeInsets.all(24),
             radius: adaptive.largeRadius,
             child: Column(
@@ -714,6 +722,7 @@ class _ResultCard extends StatelessWidget {
                   ],
                 ),
               ],
+            ),
             ),
           ),
           const SizedBox(height: 20),
@@ -832,6 +841,7 @@ class _StatItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           value,
@@ -841,9 +851,10 @@ class _StatItem extends StatelessWidget {
             color: color,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Text(
           label,
+          textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -851,6 +862,199 @@ class _StatItem extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ResultCardResponsive extends StatelessWidget {
+  const _ResultCardResponsive({
+    required this.adaptive,
+    required this.correctAnswers,
+    required this.totalQuestions,
+    required this.percent,
+    required this.mistakes,
+    required this.onRestart,
+    required this.onShowMistakes,
+    required this.language,
+  });
+
+  final AppResponsiveLayout adaptive;
+  final int correctAnswers;
+  final int totalQuestions;
+  final int percent;
+  final List<QuizMistake> mistakes;
+  final VoidCallback onRestart;
+  final VoidCallback onShowMistakes;
+  final AppLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final t = context.watch<SettingsController>().strings;
+    final strongResult = percent >= RemindersController.strongResultThreshold;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final reminderBackground = isDark ? const Color(0xFF232132) : const Color(0xFFF1ECFF);
+
+    return DashboardWidthClamp(
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: AppSurfaceCard(
+                padding: const EdgeInsets.all(24),
+                radius: adaptive.largeRadius,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t['quizResultTitle'],
+                      style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _StatItem(
+                            label: language.pick(
+                              russian: 'Правильно',
+                              kazakh: 'Дұрыс',
+                              english: 'Correct',
+                            ),
+                            value: '$correctAnswers',
+                            color: const Color(0xFF00D177),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _StatItem(
+                            label: language.pick(
+                              russian: 'Ошибок',
+                              kazakh: 'Қате',
+                              english: 'Mistakes',
+                            ),
+                            value: '${mistakes.length}',
+                            color: const Color(0xFFFF4B26),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _StatItem(
+                            label: language.pick(
+                              russian: 'Всего',
+                              kazakh: 'Барлығы',
+                              english: 'Total',
+                            ),
+                            value: '$totalQuestions',
+                            color: const Color(0xFF4C66FF),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            if (mistakes.isNotEmpty)
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: onShowMistakes,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF6A2A),
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(56),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
+                  icon: const Icon(Icons.error_outline_rounded, size: 20),
+                  label: Text(t['myMistakes']),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: reminderBackground,
+                borderRadius: BorderRadius.circular(adaptive.largeRadius),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.12),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.calendar_today_rounded,
+                    color: Color(0xFF4C66FF),
+                    size: 24,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          language.pick(
+                            russian: 'Напоминание создано',
+                            kazakh: 'Еске салу құрылды',
+                            english: 'Reminder created',
+                          ),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          strongResult
+                              ? language.pick(
+                                  russian:
+                                      'Мы пришлём пуш-напоминание на телефон через 5 дней, чтобы вы вернулись к теме.',
+                                  kazakh:
+                                      'Біз телефонға push-ескерту жібереміз: 5 күннен кейін осы тақырыпқа қайта ораласыз.',
+                                  english:
+                                      'We will send a push reminder to your phone in 5 days so you can get back to this topic.',
+                                )
+                              : language.pick(
+                                  russian:
+                                      'Мы пришлём пуш-напоминание на телефон завтра в сохранённое время.',
+                                  kazakh:
+                                      'Біз телефонға push-ескерту жібереміз: ертең сақталған уақытта.',
+                                  english:
+                                      'We will send a push reminder to your phone tomorrow at the saved time.',
+                                ),
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            fontSize: 13,
+                            height: 1.45,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: AppGradientButton(
+                onPressed: () => Navigator.of(context).pop(),
+                label: language.pick(
+                  russian: 'Вернуться к теме',
+                  kazakh: 'Тақырыпқа оралу',
+                  english: 'Back to topic',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

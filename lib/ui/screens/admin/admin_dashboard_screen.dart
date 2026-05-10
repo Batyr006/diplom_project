@@ -5,6 +5,8 @@ import '../../../routes/routes.dart';
 import '../../../services/api/admin_api_service.dart';
 import '../../theme/app_theme.dart';
 
+// Экран панели администратора. Доступен только для пользователей с ролью admin или superuser.
+// Показывает список всех пользователей в системе.
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({super.key});
 
@@ -25,6 +27,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     _loadUsers();
   }
 
+  // Обращается к API администратора для загрузки всех пользователей с бэкенда
   Future<void> _loadUsers() async {
     setState(() {
       _isLoading = true;
@@ -47,6 +50,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     }
   }
 
+  // Отрисовывает интерфейс админ-панели (список пользователей, поле поиска и статистику)
   @override
   Widget build(BuildContext context) {
     final filteredUsers = _users?.where((u) {
@@ -159,6 +163,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 }
 
+// Карточка со статистикой (например: "Всего пользователей: 10")
 class _StatCard extends StatelessWidget {
   const _StatCard({
     required this.title,

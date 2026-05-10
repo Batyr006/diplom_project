@@ -7,6 +7,7 @@ import '../../../models/app_language.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common/app_layout.dart';
 
+// Экран настроек. Здесь можно изменить язык приложения, тему (светлая/темная) или выйти из аккаунта.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
