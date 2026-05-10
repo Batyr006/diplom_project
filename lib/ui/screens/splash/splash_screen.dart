@@ -21,11 +21,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-<<<<<<< HEAD
     // Изначальное появление логотипа
-=======
-    // Изначальное появление
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
     _introCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1000),
@@ -38,15 +34,9 @@ class _SplashScreenState extends State<SplashScreen>
     // Бесконечная пульсация "дыхания"
     _pulseCtrl = AnimationController(
       vsync: this,
-<<<<<<< HEAD
       duration: const Duration(milliseconds: 1800),
     );
     _pulseScale = Tween<double>(begin: 1.0, end: 1.06).animate(
-=======
-      duration: const Duration(milliseconds: 1500),
-    );
-    _pulseScale = Tween<double>(begin: 1.0, end: 1.08).animate(
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
       CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut),
     );
 
@@ -90,7 +80,6 @@ class _SplashScreenState extends State<SplashScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Spacer(),
-<<<<<<< HEAD
                 // Анимированный логотип приложения (пульсация)
                 ScaleTransition(
                   scale: _pulseScale,
@@ -110,48 +99,21 @@ class _SplashScreenState extends State<SplashScreen>
                           color: Colors.white.withValues(alpha: 0.1),
                           blurRadius: 10,
                           spreadRadius: 2,
-=======
-                // Анимированная иконка (пульсация)
-                ScaleTransition(
-                  scale: _pulseScale,
-                  child: Container(
-                    width: 120,
-                    height: 120,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.15),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          blurRadius: 20,
-                          spreadRadius: 5,
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
                         ),
                       ],
                     ),
                     alignment: Alignment.center,
-<<<<<<< HEAD
                     // Настоящий логотип из assets
                     child: ClipOval(
                       child: AppBrandLogo(
                         size: 96,
                         radius: 48,
                       ),
-=======
-                    child: const Icon(
-                      Icons.school_rounded,
-                      size: 64,
-                      color: Colors.white,
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
                     ),
                   ),
                 ),
                 const SizedBox(height: 32),
-<<<<<<< HEAD
                 // Название приложения
-=======
-                // App name
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
                 Text(
                   AppBranding.appName,
                   style: const TextStyle(
@@ -169,16 +131,11 @@ class _SplashScreenState extends State<SplashScreen>
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                     color: Colors.white70,
-<<<<<<< HEAD
                     letterSpacing: 0.3,
-=======
-                    letterSpacing: 0.5,
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
                   ),
                 ),
                 const Spacer(),
                 // Индикатор загрузки
-<<<<<<< HEAD
                 SizedBox(
                   width: 36,
                   height: 36,
@@ -191,29 +148,16 @@ class _SplashScreenState extends State<SplashScreen>
                   ),
                 ),
                 const SizedBox(height: 20),
-=======
-                const CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                  strokeWidth: 3,
-                ),
-                const SizedBox(height: 24),
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
                 const Text(
                   'Подготовка нейросетей...',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-<<<<<<< HEAD
                     letterSpacing: 0.3,
                   ),
                 ),
                 const SizedBox(height: 52),
-=======
-                  ),
-                ),
-                const SizedBox(height: 48),
->>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
               ],
             ),
           ),
