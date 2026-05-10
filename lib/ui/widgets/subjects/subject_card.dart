@@ -5,6 +5,7 @@ import '../../../controllers/settings/settings_controller.dart';
 import '../../../models/subject.dart';
 import '../common/app_primitives.dart';
 
+// Виджет карточки предмета. Отображает название, количество тем и прогресс изучения.
 class SubjectCard extends StatelessWidget {
   const SubjectCard({
     super.key,
@@ -33,6 +34,7 @@ class SubjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Собирает карточку с иконкой, названием и индикатором прогресса.
     final colorScheme = Theme.of(context).colorScheme;
     final t = context.watch<SettingsController>().strings;
     final language = context.read<SettingsController>().language;

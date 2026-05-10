@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+// Модель одного вопроса в квизе: текст вопроса, варианты ответов и индекс правильного.
 @immutable
 class Question {
   final String id;
@@ -14,6 +15,7 @@ class Question {
     required this.correctIndex,
   });
 
+  // Парсинг вопроса из JSON. Проверяет наличие 4 вариантов ответов и корректный индекс.
   factory Question.fromJson(Map<String, dynamic> json) {
     final options = (json['options'] as List<dynamic>? ?? const <dynamic>[])
         .map((item) => _sanitizeQuizText(item.toString()))

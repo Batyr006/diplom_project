@@ -16,6 +16,7 @@ import '../../widgets/dashboard/dashboard_widgets.dart';
 
 enum _ResultPresetFilter { newest, today, week, month }
 
+// Экран результатов. Показывает график успеваемости, средний балл и историю тестов.
 class ResultsScreen extends StatefulWidget {
   const ResultsScreen({super.key});
 
@@ -26,6 +27,7 @@ class ResultsScreen extends StatefulWidget {
 class _ResultsScreenState extends State<ResultsScreen> {
   _ResultPresetFilter _preset = _ResultPresetFilter.newest;
 
+  // Главная функция отрисовки экрана результатов
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ResultsController>();
@@ -177,6 +179,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
     );
   }
 
+  // Фильтрует результаты по времени (Новые, Сегодня, Неделя, Месяц)
   List<QuizAttemptRecord> _applyFilters(List<QuizAttemptRecord> items) {
     final now = DateTime.now();
     var filtered = items.where((item) {
@@ -204,6 +207,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
 // ─────────────────────────────────────────────
 // Header with overlapping stat cards
 // ─────────────────────────────────────────────
+// Верхняя шапка экрана с градиентом и карточками (Средний балл, Лучший балл)
 class _HeaderWithStats extends StatelessWidget {
   final _SummaryData summary;
   final AppLanguage language;
@@ -276,6 +280,7 @@ class _HeaderWithStats extends StatelessWidget {
   }
 }
 
+// Карточка статистики, которая наполовину "наползает" на градиентную шапку
 class _OverlapStatCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
@@ -320,6 +325,7 @@ class _OverlapStatCard extends StatelessWidget {
 // ─────────────────────────────────────────────
 // Bar chart section
 // ─────────────────────────────────────────────
+// График (Bar Chart), показывающий успеваемость по предметам в виде столбцов
 class _SubjectBarChart extends StatelessWidget {
   final List<QuizAttemptRecord> attempts;
   final AppLanguage language;
@@ -419,6 +425,7 @@ class _SubjectBarChart extends StatelessWidget {
 // ─────────────────────────────────────────────
 // Strong/Weak topics list card
 // ─────────────────────────────────────────────
+// Карточка со списком "Сильных" или "Слабых" тем
 class _TopicListCard extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
@@ -481,6 +488,7 @@ class _TopicListCard extends StatelessWidget {
 // ─────────────────────────────────────────────
 // Quiz history card with round score badge
 // ─────────────────────────────────────────────
+// Карточка с история одного пройденного теста (круглый бейдж с баллом и дата)
 class _QuizHistoryCard extends StatelessWidget {
   final QuizAttemptRecord attempt;
   final AppLanguage language;

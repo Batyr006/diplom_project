@@ -2,11 +2,13 @@ import '../../models/topic.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для управления учебными темами внутри предметов.
 class TopicsService {
   TopicsService();
 
   final BackendApiService _api = const BackendApiService();
 
+  // Загружает все темы для конкретного предмета.
   Future<List<Topic>> fetchTopicsBySubject(String subjectId) async {
     if (!AuthSessionStore.instance.isAuthenticated) {
       return [];

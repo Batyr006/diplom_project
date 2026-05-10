@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../models/app_language.dart';
 
+// Преобразует технические сообщения об ошибках от Supabase в понятные тексты на выбранном языке.
 String formatAuthError(String rawMessage, AppLanguage language) {
   final normalized = _extractMessage(rawMessage).trim();
   final lower = normalized.toLowerCase();

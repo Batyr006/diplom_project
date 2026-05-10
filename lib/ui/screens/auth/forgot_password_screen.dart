@@ -10,6 +10,7 @@ import '../../../services/auth/auth_flow_exception.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import 'auth_shell.dart';
 
+// Экран восстановления пароля. Позволяет пользователю ввести свой email для получения ссылки сброса.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -27,6 +28,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
+  // Проверяет форму и отправляет запрос на сброс пароля.
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -64,6 +66,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
+  // Показывает ошибку пользователю в удобном формате.
   void _showError(String msg) {
     if (!mounted) return;
     final language = context.read<SettingsController>().language;
@@ -75,6 +78,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Отображает форму ввода email.
     final auth = AuthController.instance;
     final settings = context.watch<SettingsController>();
     final language = settings.language;

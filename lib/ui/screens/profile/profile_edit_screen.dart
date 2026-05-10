@@ -16,6 +16,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/validation_utils.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран редактирования профиля. Позволяет пользователю сменить имя или загрузить аватар.
 class ProfileEditScreen extends StatefulWidget {
   const ProfileEditScreen({super.key});
 

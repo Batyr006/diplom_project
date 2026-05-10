@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../models/quiz_attempt_record.dart';
 import '../../services/results/results_service.dart';
 
+// Контроллер результатов. Хранит историю попыток прохождения квизов и аналитику.
 class ResultsController extends ChangeNotifier {
   ResultsController({
     ResultsService? service,
@@ -43,6 +44,7 @@ class ResultsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Загружает историю прохождения квизов для текущего пользователя.
   Future<void> loadResults() async {
     _isLoading = true;
     _error = null;

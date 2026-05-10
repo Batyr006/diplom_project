@@ -6,6 +6,7 @@ import '../common/app_branding.dart';
 import '../common/app_primitives.dart';
 
 /// Logo lockup shown at the top of every auth screen.
+// Логотип приложения с названием, используемый в шапке авторизации.
 class AuthLogo extends StatelessWidget {
   const AuthLogo({super.key});
 
@@ -45,6 +46,7 @@ class AuthLogo extends StatelessWidget {
 }
 
 /// Labelled text field used on auth screens.
+// Стилизованное текстовое поле ввода с подписью и иконкой.
 class AuthTextField extends StatelessWidget {
   const AuthTextField({
     super.key,
@@ -111,6 +113,7 @@ class AuthTextField extends StatelessWidget {
 }
 
 /// Gradient action button for auth screens.
+// Главная кнопка с градиентом для выполнения действий (Вход/Регистрация).
 class AuthGradientButton extends StatelessWidget {
   const AuthGradientButton({
     super.key,
@@ -134,6 +137,7 @@ class AuthGradientButton extends StatelessWidget {
 }
 
 /// "Don't have an account? Sign up" footer link.
+// Ссылка в футере для перехода между экранами Входа и Регистрации.
 class AuthFooterLink extends StatelessWidget {
   const AuthFooterLink({
     super.key,
@@ -180,6 +184,7 @@ class AuthFooterLink extends StatelessWidget {
 }
 
 /// Language selector shown on login/register screens.
+// Селектор языка на экранах авторизации.
 class AuthLanguageSelector extends StatelessWidget {
   const AuthLanguageSelector({
     super.key,

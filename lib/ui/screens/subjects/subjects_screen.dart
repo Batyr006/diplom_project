@@ -15,6 +15,7 @@ import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 import '../../widgets/subjects/subject_card.dart';
 
+// Главный экран приложения: Список предметов пользователя
 class SubjectsScreen extends StatefulWidget {
   const SubjectsScreen({super.key});
 
@@ -23,6 +24,7 @@ class SubjectsScreen extends StatefulWidget {
 }
 
 class _SubjectsScreenState extends State<SubjectsScreen> {
+  // Инициализация экрана: загружаем предметы и темы с бэкенда сразу при открытии
   @override
   void initState() {
     super.initState();
@@ -41,6 +43,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
     );
   }
 
+  // Показывает всплывающее окно (Bottom Sheet) для добавления нового предмета
   void _tryOpenAddSubjectSheet() {
     final controller = context.read<SubjectsController>();
     final language = context.read<SettingsController>().language;
@@ -115,6 +118,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
     );
   }
 
+  // Главная функция отрисовки. Собирает весь экран по кусочкам.
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -379,6 +383,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
   }
 }
 
+// Обращается к ИИ (AiSubjectService), чтобы проверить адекватность названия предмета
 Future<String?> _resolveSubjectTitle({
   required BuildContext context,
   required String attemptedTitle,
@@ -462,6 +467,7 @@ List<String> _buildSuggestions({
   return suggestions;
 }
 
+// Всплывающее окно со списком вариантов от ИИ (например: "Вы имели в виду: Математика?")
 Future<String?> _showSubjectSuggestionsDialog({
   required BuildContext context,
   required String attemptedTitle,
@@ -502,6 +508,7 @@ Future<String?> _showSubjectSuggestionsDialog({
   );
 }
 
+// Виджет пустого экрана с визуальным онбордингом (3 шага) на трёх языках
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 
@@ -509,52 +516,196 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final language = context.watch<SettingsController>().language;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final title = language.pick(
+      russian: 'Начните своё обучение',
+      kazakh: 'Оқуды бастаңыз',
+      english: 'Start your learning journey',
+    );
+    final subtitle = language.pick(
+      russian: 'Добавьте первый силлабус и начните учиться с ИИ за 3 простых шага',
+      kazakh: 'Бірінші силлабусты қосып, 3 қарапайым қадаммен AI-мен оқуды бастаңыз',
+      english: 'Add your first syllabus and start learning with AI in 3 easy steps',
+    );
+
+    final steps = [
+      _OnboardingStep(
+        icon: Icons.add_circle_outline_rounded,
+        color: const Color(0xFF6C63FF),
+        stepLabel: language.pick(
+          russian: 'Шаг 1',
+          kazakh: '1-қадам',
+          english: 'Step 1',
+        ),
+        title: language.pick(
+          russian: 'Создайте предмет',
+          kazakh: 'Пән жасаңыз',
+          english: 'Create a subject',
+        ),
+        description: language.pick(
+          russian: 'Нажмите кнопку «+» внизу экрана и введите название предмета — например «Математика» или «История».',
+          kazakh: 'Экранның төменгі жағындағы «+» батырмасын басып, пән атауын енгізіңіз — мысалы «Математика» немесе «Тарих».',
+          english: 'Tap the «+» button at the bottom of the screen and enter a subject name — for example «Mathematics» or «History».',
+        ),
+      ),
+      _OnboardingStep(
+        icon: Icons.upload_file_rounded,
+        color: const Color(0xFFB041FF),
+        stepLabel: language.pick(
+          russian: 'Шаг 2',
+          kazakh: '2-қадам',
+          english: 'Step 2',
+        ),
+        title: language.pick(
+          russian: 'Загрузите силлабус',
+          kazakh: 'Силлабусты жүктеңіз',
+          english: 'Upload your syllabus',
+        ),
+        description: language.pick(
+          russian: 'Откройте предмет → нажмите «Импорт» → загрузите PDF или Word файл. ИИ автоматически извлечёт все темы.',
+          kazakh: 'Пәнді ашыңыз → «Импорт» батырмасын басыңыз → PDF немесе Word файлын жүктеңіз. AI барлық тақырыптарды автоматты түрде шығарып алады.',
+          english: 'Open the subject → tap «Import» → upload a PDF or Word file. AI will automatically extract all topics.',
+        ),
+      ),
+      _OnboardingStep(
+        icon: Icons.auto_awesome_rounded,
+        color: const Color(0xFF00C98D),
+        stepLabel: language.pick(
+          russian: 'Шаг 3',
+          kazakh: '3-қадам',
+          english: 'Step 3',
+        ),
+        title: language.pick(
+          russian: 'Учитесь с ИИ',
+          kazakh: 'AI-мен оқыңыз',
+          english: 'Learn with AI',
+        ),
+        description: language.pick(
+          russian: 'Выберите тему → читайте AI-объяснение → проходите тесты → отслеживайте прогресс в аналитике.',
+          kazakh: 'Тақырыпты таңдаңыз → AI түсіндірмесін оқыңыз → тест тапсырыңыз → аналитикада прогрессті бақылаңыз.',
+          english: 'Choose a topic → read the AI explanation → take quizzes → track your progress in analytics.',
+        ),
+      ),
+    ];
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
         child: DashboardWidthClamp(
-          child: AppSurfaceCard(
-            radius: 28,
-            padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.menu_book_outlined,
-                  size: 64,
-                  color: colorScheme.primary.withValues(alpha: 0.55),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Градиентная шапка с иллюстрацией
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(24, 32, 24, 28),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(28),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF6C63FF), Color(0xFFB041FF)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF6C63FF).withValues(alpha: 0.35),
+                      blurRadius: 32,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  language.pick(
-                    russian: 'Пока нет предметов',
-                    kazakh: 'Әзірге пәндер жоқ',
-                    english: 'No subjects yet',
-                  ),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                  textAlign: TextAlign.center,
+                child: Column(
+                  children: [
+                    Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.menu_book_rounded,
+                        size: 42,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        letterSpacing: -0.3,
+                        height: 1.2,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.82),
+                        height: 1.4,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  language.pick(
-                    russian:
-                        'Создай первый предмет, например «Математика» или «История».',
-                    kazakh:
-                        'Бірінші пәнді қосыңыз, мысалы «Математика» немесе «Тарих».',
-                    english:
-                        'Create your first subject, for example "Mathematics" or "History".',
-                  ),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    height: 1.45,
-                  ),
-                  textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              // Карточки шагов онбординга
+              ...steps.map(
+                (step) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _OnboardingStepCard(step: step, isDark: isDark),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 20),
+              // Призыв к действию
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
+                decoration: BoxDecoration(
+                  color: colorScheme.primary.withValues(alpha: isDark ? 0.12 : 0.07),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: colorScheme.primary.withValues(alpha: 0.25),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.touch_app_rounded,
+                      color: colorScheme.primary,
+                      size: 28,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        language.pick(
+                          russian: 'Нажмите «+» ниже, чтобы добавить первый предмет',
+                          kazakh: 'Бірінші пәнді қосу үшін төмендегі «+» батырмасын басыңыз',
+                          english: 'Tap «+» below to add your first subject',
+                        ),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.primary,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -562,6 +713,104 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+// Данные для одного шага онбординга
+class _OnboardingStep {
+  const _OnboardingStep({
+    required this.icon,
+    required this.color,
+    required this.stepLabel,
+    required this.title,
+    required this.description,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String stepLabel;
+  final String title;
+  final String description;
+}
+
+// Карточка одного шага онбординга
+class _OnboardingStepCard extends StatelessWidget {
+  const _OnboardingStepCard({
+    required this.step,
+    required this.isDark,
+  });
+
+  final _OnboardingStep step;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return AppSurfaceCard(
+      radius: 20,
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Иконка шага
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: step.color.withValues(alpha: isDark ? 0.15 : 0.10),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(step.icon, color: step.color, size: 24),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Метка шага (бейдж)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: step.color.withValues(alpha: isDark ? 0.2 : 0.12),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    step.stepLabel,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: step.color,
+                      letterSpacing: 0.4,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                // Заголовок шага
+                Text(
+                  step.title,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                // Описание
+                Text(
+                  step.description,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    height: 1.45,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Круглая кнопка "+" (Floating Action Button) для добавления нового предмета
 class _AddSubjectFab extends StatelessWidget {
   const _AddSubjectFab({required this.onPressed});
 
@@ -599,6 +848,7 @@ class _AddSubjectFab extends StatelessWidget {
   }
 }
 
+// Универсальная функция, которая рисует "шторку" снизу экрана с полем ввода
 Future<void> _showSubjectBottomSheet({
   required BuildContext context,
   required String title,
@@ -697,6 +947,7 @@ Future<void> _showSubjectBottomSheet({
   );
 }
 
+// Диалоговое окно для подтверждения удаления предмета
 Future<void> _confirmDeleteSubject(
   BuildContext context,
   Subject subject,

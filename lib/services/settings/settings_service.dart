@@ -6,6 +6,7 @@ import '../../models/app_settings.dart';
 import '../api/backend_api_service.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для управления настройками приложения (язык, тема, уведомления).
 class SettingsService {
   static const _languageKey = 'settings.language';
   static const _themeModeKey = 'settings.theme_mode';
@@ -13,6 +14,7 @@ class SettingsService {
 
   final BackendApiService _api = const BackendApiService();
 
+  // Загружает настройки из локального хранилища и синхронизирует с сервером.
   Future<AppSettings> loadSettings() async {
     final prefs = await SharedPreferences.getInstance();
     var settings = AppSettings(

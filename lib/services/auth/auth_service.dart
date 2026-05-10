@@ -3,6 +3,7 @@ import '../api/backend_api_service.dart';
 import 'auth_flow_exception.dart';
 import 'auth_session_store.dart';
 
+// Сервис авторизации. Работает напрямую с Firebase Auth или вашим сервером для управления сессией.
 class AuthService {
   AuthService();
 
@@ -12,6 +13,8 @@ class AuthService {
   AuthSession? get currentSession => _store.currentSession;
   AppUser? get currentUser => _store.currentUser;
 
+  // Пытается восстановить сессию при входе в приложение (загружает токен из локального хранилища)
+  // Пытается восстановить сессию (токены) из защищенного хранилища телефона при старте приложения.
   Future<AuthSession?> restoreSession() async {
     await _store.load();
     final session = _store.currentSession;
@@ -41,6 +44,7 @@ class AuthService {
   }
 
 
+  // Регистрация нового пользователя. Обращается к эндпоинту бэкенда /auth/register.
   Future<AuthSession?> signUp({
     required String email,
     required String password,
@@ -72,6 +76,7 @@ class AuthService {
     return AppUser.fromJson(decoded);
   }
 
+  // Выход из системы. Сообщает бэкенду и удаляет локальные данные пользователя.
   Future<void> signOut() async {
     try {
       if (_store.isAuthenticated) {
@@ -125,10 +130,9 @@ class AuthService {
     return session;
   }
 
-  Future<AuthSession> signIn({
-    required String email,
-    required String password,
-  }) async {
+  // Авторизация пользователя (Вход). Обращается к эндпоинту /auth/login.
+  // Функция входа. Проверяет данные пользователя и возвращает объект сессии.
+  Future<AuthSession?> signIn({required String email, required String password}) async {
     final decoded = await _api.postJson('/auth/login', {
       'email': email.trim(),
       'password': password,

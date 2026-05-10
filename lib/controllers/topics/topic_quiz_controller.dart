@@ -6,6 +6,7 @@ import '../../models/quiz_difficulty.dart';
 import '../../models/quiz_mistake.dart';
 import '../../services/quiz/quiz_service.dart';
 
+// Контроллер для проведения теста (квиза) по теме. Управляет вопросами и подсчетом баллов.
 class TopicQuizController extends ChangeNotifier {
   final QuizService _service;
 
@@ -33,6 +34,7 @@ class TopicQuizController extends ChangeNotifier {
   bool get isFinished => _isFinished;
   bool get needsPostQuizActions => _isFinished && !_postQuizHandled;
   QuizDifficulty get difficulty => _difficulty;
+  // Геттер для получения списка всех ошибок, допущенных пользователем в тесте.
   List<QuizMistake> get mistakes {
     final items = <QuizMistake>[];
 
@@ -73,6 +75,7 @@ class TopicQuizController extends ChangeNotifier {
     return ((_correctAnswers / _questions.length) * 100).round();
   }
 
+  // Начинает новый тест: сбрасывает состояние и загружает вопросы с сервера через ИИ.
   Future<void> startQuiz({
     required String subjectTitle,
     required String topicTitle,
@@ -116,12 +119,14 @@ class TopicQuizController extends ChangeNotifier {
     }
   }
 
+  // Выбор варианта ответа пользователем (подсветка выбранного индекса).
   void selectAnswer(int index) {
     if (_isFinished) return;
     _selectedIndex = index;
     notifyListeners();
   }
 
+  // Переход к следующему вопросу. Проверяет правильность текущего и обновляет счетчик.
   void nextQuestion() {
     if (_selectedIndex == null || currentQuestion == null) return;
 

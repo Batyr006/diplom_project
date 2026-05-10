@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 
+// Глобальные константы брендинга (Название и путь к логотипу)
 class AppBranding {
   const AppBranding._();
 
@@ -9,6 +10,7 @@ class AppBranding {
   static const String logoAsset = 'assets/branding/app_logo.png';
 }
 
+// Виджет логотипа приложения. Поддерживает настройку размера, скругления и теней.
 class AppBrandLogo extends StatelessWidget {
   const AppBrandLogo({
     super.key,
@@ -25,6 +27,7 @@ class AppBrandLogo extends StatelessWidget {
   final Color? backgroundColor;
   final List<BoxShadow>? shadow;
 
+  // Функция отрисовки логотипа. Если заданы отступы или фон, оборачивает картинку в контейнер.
   @override
   Widget build(BuildContext context) {
     final resolvedRadius = radius ?? size * 0.28;
@@ -56,6 +59,7 @@ class AppBrandLogo extends StatelessWidget {
   }
 }
 
+// Виджет "Бренд под ключ": логотип + название + подзаголовок (используется на экране входа)
 class AppBrandLockup extends StatelessWidget {
   const AppBrandLockup({
     super.key,

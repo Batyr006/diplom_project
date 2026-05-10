@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../models/app_language.dart';
 import '../../services/ai/ai_explain_service.dart';
 
+// Контроллер для получения объяснений темы от ИИ (генерация контента).
 class TopicExplainController extends ChangeNotifier {
   final AiExplainService _service;
 

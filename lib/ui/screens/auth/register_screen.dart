@@ -13,6 +13,7 @@ import '../../../services/auth/auth_error_formatter.dart';
 import '../../widgets/auth/auth_form_widgets.dart';
 import 'auth_shell.dart';
 
+// Экран регистрации (Register Screen). Позволяет новым пользователям создать аккаунт.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -21,7 +22,9 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  // Ключ формы для валидации введенных данных
   final _formKey = GlobalKey<FormState>();
+  // Контроллеры для полей ввода (Имя, Email, Пароль)
   final _fullNameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
@@ -39,6 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
+  // Основная функция регистрации. Отправляет данные на сервер и инициализирует контроллеры.
   Future<void> _submit() async {
     if (_submitting) return;
     if (!_formKey.currentState!.validate()) return;
@@ -112,6 +116,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     ).showSnackBar(SnackBar(content: Text(friendly)));
   }
 
+  // Главная функция отрисовки экрана регистрации
   @override
   Widget build(BuildContext context) {
     final auth = AuthController.instance;

@@ -1,5 +1,6 @@
 import 'question.dart';
 
+// Модель ошибки в тесте. Хранит вопрос и выбранный пользователем неправильный ответ.
 class QuizMistake {
   final int questionNumber;
   final Question question;

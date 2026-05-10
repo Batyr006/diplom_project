@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import '../../config/app_secrets.dart';
 import '../auth/auth_session_store.dart';
 
+// Сервис для связи с бэкендом. Отправляет HTTP-запросы (GET, POST, DELETE).
+// Главный класс для общения с бэкендом (FastAPI). Выполняет HTTP-запросы и обрабатывает ошибки.
 class BackendApiService {
   const BackendApiService();
 
@@ -17,12 +19,14 @@ class BackendApiService {
       'browser, or use adb reverse tcp:8000 tcp:8000 and '
       '--dart-define=BACKEND_BASE_URL=http://127.0.0.1:8000.';
 
+  // Генерирует полный URL-адрес для запроса к бэкенду
   Uri buildUri(String path) {
     return Uri.parse(
       '${AppSecrets.backendBaseUrl}${AppSecrets.backendApiPrefix}$path',
     );
   }
 
+  // Отправляет POST-запрос с JSON данными (используется для создания или отправки данных)
   Future<Map<String, dynamic>> postJson(
     String path,
     Map<String, dynamic> payload, {
@@ -60,6 +64,7 @@ class BackendApiService {
     return decoded;
   }
 
+  // Отправляет PATCH-запрос для частичного обновления существующих данных
   Future<Map<String, dynamic>> patchJson(
     String path,
     Map<String, dynamic> payload,
@@ -86,6 +91,7 @@ class BackendApiService {
     return decoded;
   }
 
+  // Отправляет GET-запрос и ожидает получить список объектов (массив JSON)
   Future<List<dynamic>> getJsonList(String path) async {
     final response = await _runRequest(
       () async => http.get(buildUri(path), headers: await _buildHeaders()),
@@ -105,6 +111,8 @@ class BackendApiService {
     return decoded;
   }
 
+  // Отправляет GET-запрос и ожидает получить один конкретный JSON-объект
+  // Универсальный метод для выполнения GET-запросов. Используется для получения данных.
   Future<Map<String, dynamic>> getJson(String path) async {
     final response = await _runRequest(
       () async => http.get(buildUri(path), headers: await _buildHeaders()),
@@ -124,6 +132,7 @@ class BackendApiService {
     return decoded;
   }
 
+  // Отправляет DELETE-запрос для удаления данных на сервере
   Future<Map<String, dynamic>> deleteJson(String path) async {
     final response = await _runRequest(
       () async => http.delete(buildUri(path), headers: await _buildHeaders()),
@@ -207,6 +216,7 @@ class BackendApiService {
     return 'Ошибка сервера ($statusCode)';
   }
 
+  // Функция формирования заголовков (Headers). Добавляет токен авторизации (JWT) к каждому запросу.
   Future<Map<String, String>> _buildHeaders({
     bool includeAuth = true,
     String? contentType,

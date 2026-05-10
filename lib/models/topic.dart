@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+// Модель учебной темы.
 @immutable
 class Topic {
   final String id;

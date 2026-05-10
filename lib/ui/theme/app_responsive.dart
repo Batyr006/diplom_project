@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 enum AppPhoneTier { compact, regular, wide, expandedPhone }
 
 @immutable
+// Утилита для управления адаптивностью интерфейса. Позволяет динамически изменять отступы и размеры в зависимости от ширины экрана.
 class AppResponsiveLayout {
   const AppResponsiveLayout._({
     required this.width,
@@ -10,6 +11,7 @@ class AppResponsiveLayout {
     required this.tier,
   });
 
+  // Создает конфигурацию разметки на основе текущего контекста и ширины экрана.
   factory AppResponsiveLayout.of(BuildContext context, {double? width}) {
     final media = MediaQuery.maybeOf(context);
     final resolvedWidth = width ?? media?.size.width ?? 390;
@@ -183,6 +185,7 @@ class AppResponsiveLayout {
   bool get stackQuizTopBar => isCompact && usesLargeText;
 }
 
+// Определяет категорию устройства (Tier) на основе его ширины.
 AppPhoneTier _tierForWidth(double width) {
   if (width < 360) return AppPhoneTier.compact;
   if (width < 390) return AppPhoneTier.regular;

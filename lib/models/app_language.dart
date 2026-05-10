@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Перечисление поддерживаемых языков (RU, KK, EN) и логика их выбора.
 enum AppLanguage {
   russian('ru', 'Русский'),
   kazakh('kk', 'Қазақша'),

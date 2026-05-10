@@ -1,5 +1,6 @@
 import 'app_language.dart';
 
+// Уровни сложности тестов (от Легкого до Эксперта).
 enum QuizDifficulty { easy, normal, hard, expert }
 
 extension QuizDifficultyX on QuizDifficulty {

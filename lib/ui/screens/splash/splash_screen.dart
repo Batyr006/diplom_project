@@ -10,28 +10,45 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
+    with TickerProviderStateMixin {
+  late final AnimationController _introCtrl;
   late final Animation<double> _fadeIn;
   late final Animation<double> _scaleIn;
+
+  late final AnimationController _pulseCtrl;
+  late final Animation<double> _pulseScale;
 
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(
+    // Изначальное появление логотипа
+    _introCtrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 1000),
     );
-    _fadeIn = CurvedAnimation(parent: _ctrl, curve: Curves.easeOut);
-    _scaleIn = Tween<double>(begin: 0.85, end: 1.0).animate(
-      CurvedAnimation(parent: _ctrl, curve: Curves.easeOutBack),
+    _fadeIn = CurvedAnimation(parent: _introCtrl, curve: Curves.easeOut);
+    _scaleIn = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _introCtrl, curve: Curves.easeOutBack),
     );
-    _ctrl.forward();
+
+    // Бесконечная пульсация "дыхания"
+    _pulseCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    );
+    _pulseScale = Tween<double>(begin: 1.0, end: 1.06).animate(
+      CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut),
+    );
+
+    _introCtrl.forward().then((_) {
+      _pulseCtrl.repeat(reverse: true);
+    });
   }
 
   @override
   void dispose() {
-    _ctrl.dispose();
+    _introCtrl.dispose();
+    _pulseCtrl.dispose();
     super.dispose();
   }
 
@@ -59,49 +76,89 @@ class _SplashScreenState extends State<SplashScreen>
           opacity: _fadeIn,
           child: ScaleTransition(
             scale: _scaleIn,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Graduation cap icon
-                  Container(
-                    width: 100,
-                    height: 100,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Spacer(),
+                // Анимированный логотип приложения (пульсация)
+                ScaleTransition(
+                  scale: _pulseScale,
+                  child: Container(
+                    width: 130,
+                    height: 130,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.12),
+                      color: Colors.white.withValues(alpha: 0.18),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.15),
+                          blurRadius: 30,
+                          spreadRadius: 6,
+                        ),
+                        BoxShadow(
+                          color: Colors.white.withValues(alpha: 0.1),
+                          blurRadius: 10,
+                          spreadRadius: 2,
+                        ),
+                      ],
                     ),
                     alignment: Alignment.center,
-                    child: const Icon(
-                      Icons.school_rounded,
-                      size: 56,
-                      color: Colors.white,
+                    // Настоящий логотип из assets
+                    child: ClipOval(
+                      child: AppBrandLogo(
+                        size: 96,
+                        radius: 48,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 28),
-                  // App name
-                  Text(
-                    AppBranding.appName,
-                    style: const TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                      letterSpacing: -0.8,
-                    ),
+                ),
+                const SizedBox(height: 32),
+                // Название приложения
+                Text(
+                  AppBranding.appName,
+                  style: const TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    letterSpacing: -0.5,
                   ),
-                  const SizedBox(height: 12),
-                  // Tagline
-                  const Text(
-                    '✨ Учись умнее с ИИ',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white70,
-                      letterSpacing: 0.3,
-                    ),
+                ),
+                const SizedBox(height: 12),
+                // Tagline
+                const Text(
+                  '✨ Учись умнее с ИИ',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white70,
+                    letterSpacing: 0.3,
                   ),
-                ],
-              ),
+                ),
+                const Spacer(),
+                // Индикатор загрузки
+                SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: CircularProgressIndicator(
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      Colors.white,
+                    ),
+                    strokeWidth: 3,
+                    backgroundColor: Colors.white.withValues(alpha: 0.25),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Подготовка нейросетей...',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+                const SizedBox(height: 52),
+              ],
             ),
           ),
         ),

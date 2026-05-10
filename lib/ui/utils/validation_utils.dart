@@ -1,3 +1,4 @@
+// Утилиты для валидации полей ввода (Email, Телефон, Имя).
 class ValidationUtils {
   static String? validateName(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {

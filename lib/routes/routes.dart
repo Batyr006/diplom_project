@@ -1,3 +1,4 @@
+// Класс, хранящий константы всех строковых путей для навигации
 class Routes {
   static const splash = '/';
   static const login = '/login';

@@ -3,6 +3,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/foundation.dart';
 import '../../controllers/auth/auth_controller.dart';
 
+// Сервис для перехвата и обработки внешних ссылок (например, подтверждение email).
 class DeepLinkService {
   DeepLinkService._();
   static final DeepLinkService instance = DeepLinkService._();
@@ -10,6 +11,7 @@ class DeepLinkService {
   late AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
 
+  // Инициализирует подписку на входящие ссылки.
   void init() {
     _appLinks = AppLinks();
     _handleInitialLink();
@@ -40,6 +42,7 @@ class DeepLinkService {
     );
   }
 
+  // Передает ссылку в AuthController для выполнения действий (смена пароля и т.д.).
   void _processLink(Uri uri) {
     AuthController.instance.handleDeepLink(uri);
   }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'quiz_difficulty.dart';
 
+// Модель записи о попытке прохождения теста (история результатов).
 @immutable
 class QuizAttemptRecord {
   final String id;

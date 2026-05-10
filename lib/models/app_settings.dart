@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_language.dart';
 
+// Класс настроек приложения: выбранный язык, тема оформления и статус уведомлений.
 class AppSettings {
   final AppLanguage language;
   final ThemeMode themeMode;

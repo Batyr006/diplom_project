@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../services/api/admin_api_service.dart';
 import '../../theme/app_theme.dart';
 
+// Экран деталей пользователя (для администратора). Показывает расширенную информацию: email, роль, дату регистрации.
+// Экран деталей предмета. Показывает список тем (Topics) внутри выбранного предмета.
 class AdminUserDetailsScreen extends StatefulWidget {
   const AdminUserDetailsScreen({
     super.key,

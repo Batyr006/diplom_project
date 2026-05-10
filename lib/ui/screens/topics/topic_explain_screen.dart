@@ -10,6 +10,7 @@ import '../../widgets/common/app_layout.dart';
 import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 
+// Экран с AI-объяснением учебной темы. Поддерживает адаптивность для разных экранов.
 class TopicExplainScreen extends StatefulWidget {
   const TopicExplainScreen({
     super.key,
@@ -41,6 +42,7 @@ class _TopicExplainScreenState extends State<TopicExplainScreen> {
     _ownsController = widget.controller == null;
     if (widget.autoLoadExplanation) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Автоматически загружаем объяснение при открытии экрана.
         final language = context.read<SettingsController>().language;
         _controller.loadExplanation(
           subjectTitle: widget.subjectTitle,
@@ -59,6 +61,7 @@ class _TopicExplainScreenState extends State<TopicExplainScreen> {
     super.dispose();
   }
 
+  // Обновляет контент объяснения, запрашивая его у ИИ.
   Future<void> _reload() async {
     final language = context.read<SettingsController>().language;
     await _controller.loadExplanation(
@@ -70,6 +73,7 @@ class _TopicExplainScreenState extends State<TopicExplainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Собирает адаптивный интерфейс с прокруткой и шапкой.
     return ChangeNotifierProvider<TopicExplainController>.value(
       value: _controller,
       child: Scaffold(

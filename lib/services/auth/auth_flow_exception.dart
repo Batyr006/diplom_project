@@ -1,3 +1,4 @@
+// Кастомное исключение для ошибок, возникающих в процессе регистрации или входа.
 class AuthFlowException implements Exception {
   const AuthFlowException(this.message);
 

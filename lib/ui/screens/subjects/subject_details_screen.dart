@@ -15,6 +15,7 @@ import '../../widgets/common/app_primitives.dart';
 import '../../widgets/dashboard/dashboard_widgets.dart';
 import '../topics/topics_screen.dart';
 
+// Экран деталей предмета. Показывает список тем (Topics) внутри выбранного предмета.
 class SubjectDetailsScreen extends StatefulWidget {
   const SubjectDetailsScreen({
     super.key,

@@ -6,6 +6,7 @@ enum TopicValidationDecision {
   invalid,
 }
 
+// Результат валидации названия темы или предмета через ИИ.
 @immutable
 class TopicValidationResult {
   final TopicValidationDecision decision;

@@ -4,12 +4,14 @@ import '../../theme/app_theme.dart';
 import '../common/app_layout.dart';
 import '../common/app_primitives.dart';
 
+// Вычисляет горизонтальный отступ в зависимости от ширины экрана для дашборда.
 double dashboardHorizontalPadding(double width) {
   if (width < 360) return 16;
   if (width < AppTheme.mobileViewportMaxWidth) return 20;
   return 24;
 }
 
+// Заголовок страницы дашборда с градиентом и поддержкой кнопок управления.
 class DashboardPageHeader extends StatelessWidget {
   const DashboardPageHeader({
     super.key,
@@ -41,6 +43,7 @@ class DashboardPageHeader extends StatelessWidget {
   }
 }
 
+// Ограничитель ширины контента для страниц дашборда.
 class DashboardWidthClamp extends StatelessWidget {
   const DashboardWidthClamp({
     super.key,
@@ -57,6 +60,7 @@ class DashboardWidthClamp extends StatelessWidget {
   }
 }
 
+// Базовая карточка для элементов дашборда.
 class DashboardCard extends StatelessWidget {
   const DashboardCard({
     super.key,
@@ -94,6 +98,7 @@ class DashboardCard extends StatelessWidget {
   }
 }
 
+// Кнопка фильтрации в стиле Pill для дашборда.
 class DashboardFilterPill extends StatelessWidget {
   const DashboardFilterPill({
     super.key,
@@ -115,6 +120,7 @@ class DashboardFilterPill extends StatelessWidget {
   }
 }
 
+// Полоса прогресса, адаптированная под цвета дашборда.
 class DashboardProgressBar extends StatelessWidget {
   const DashboardProgressBar({
     super.key,

@@ -5,6 +5,7 @@ import '../../config/app_secrets.dart';
 import '../../services/auth/auth_service.dart';
 import '../../services/push_notification_service.dart';
 
+// Контроллер авторизации. Управляет состоянием входа пользователя и сессией.
 class AuthController extends ChangeNotifier {
   AuthController._();
   static final AuthController instance = AuthController._();
@@ -25,12 +26,15 @@ class AuthController extends ChangeNotifier {
   AppUser? get user => _session?.user;
   String? get error => _error;
 
+  // Инициализация при старте: проверяет, авторизован ли пользователь
   Future<void> init() async {
     _session = await _authService.restoreSession();
     _isReady = true;
     notifyListeners();
   }
 
+  // Обработка входа: включает индикатор загрузки UI и вызывает AuthService
+  // Функция входа в аккаунт (Login). Принимает email и пароль, сохраняет токены.
   Future<void> signIn({required String email, required String password}) async {
     _setLoading(true);
     _error = null;
@@ -47,6 +51,7 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  // Регистрация нового пользователя. Обращается к AuthService и сохраняет сессию.
   Future<bool> signUp({
     required String email,
     required String password,
@@ -76,6 +81,7 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  // Функция выхода из аккаунта (Logout). Очищает локальные данные и токены.
   Future<void> signOut() async {
     _setLoading(true);
     _error = null;
@@ -137,11 +143,10 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Обработка внешних ссылок (Deep Links), например, при сбросе пароля из письма
   void handleDeepLink(Uri uri) {
     debugPrint('AuthController handling deep link: $uri');
 
-    // Handle standard Supabase/Auth recovery links
-    // Often these come as fragment: #access_token=...&type=recovery
     final fragment = uri.fragment;
     final params = Uri.splitQueryString(fragment);
     
@@ -168,9 +173,11 @@ class AuthController extends ChangeNotifier {
 
   Future<void> _registerPushToken() async {
     try {
-      await PushNotificationService(
+      final pushService = PushNotificationService(
         baseUrl: '${AppSecrets.backendBaseUrl}${AppSecrets.backendApiPrefix}',
-      ).registerCurrentToken();
+      );
+      await pushService.registerCurrentToken();
+      await pushService.syncPendingToken();
     } catch (_) {
       // Push registration must not block login.
     }
