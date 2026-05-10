@@ -1,21 +1,59 @@
 {
   "project_info": {
-    "project_number": "208608092417",
-    "project_id": "project-studai01",
-    "storage_bucket": "project-studai01.firebasestorage.app"
+    "project_number": "350545726562",
+    "project_id": "almau-app-da0ca",
+    "storage_bucket": "almau-app-da0ca.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:208608092417:android:dc45f15ca97b557b14bb00",
+        "mobilesdk_app_id": "1:350545726562:android:27d29aad2fa05aa0d4553b",
         "android_client_info": {
-          "package_name": "com.example.my_app"
+          "package_name": "com.company.appname"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBsN06XO_cYLrCRjNwo1ZUJYrJQT9Ub46k"
+          "current_key": "AIzaSyDFGKRVd1KFbP1xzb7uxuXGVW1PdIeVKsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350545726562:android:55edce16de309f88d4553b",
+        "android_client_info": {
+          "package_name": "com.example.almau_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFGKRVd1KFbP1xzb7uxuXGVW1PdIeVKsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350545726562:android:2a6c9500a64522b0d4553b",
+        "android_client_info": {
+          "package_name": "com.example.solutech"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFGKRVd1KFbP1xzb7uxuXGVW1PdIeVKsw"
         }
       ],
       "services": {

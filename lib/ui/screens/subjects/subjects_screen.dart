@@ -508,7 +508,11 @@ Future<String?> _showSubjectSuggestionsDialog({
   );
 }
 
+<<<<<<< HEAD
 // Виджет пустого экрана с визуальным онбордингом (3 шага) на трёх языках
+=======
+// Виджет, который показывается, когда у пользователя еще нет ни одного предмета (Пустой экран)
+>>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 
@@ -713,6 +717,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 // Данные для одного шага онбординга
 class _OnboardingStep {
   const _OnboardingStep({
@@ -810,6 +815,8 @@ class _OnboardingStepCard extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> 77e9eefd4fc2d141094bc34e0df77cdfdc691472
 // Круглая кнопка "+" (Floating Action Button) для добавления нового предмета
 class _AddSubjectFab extends StatelessWidget {
   const _AddSubjectFab({required this.onPressed});
